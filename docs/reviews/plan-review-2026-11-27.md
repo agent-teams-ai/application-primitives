@@ -137,3 +137,29 @@ The previous PR had no submitted independent review, inline threads
 or check runs at this inspection. No runtime source or new CI gate is
 included in this correction. Final read-back and structural validation
 are separate from later independent implementation qualification.
+
+## Pass 8 — implementation-ready bounds and exact oracles
+
+Read the last committed plan at 11ea91b and its unchanged PR state:
+Draft, no submitted reviews or inline threads at inspection. Focused on
+remaining implementation decisions rather than expanding candidate scope.
+Bounded the initial investigation by the existing D1 alternative estimate
+and clarified minimal package acceptance without a new status system.
+A now has an explicit optional-observation matrix and key-only detached
+output; ordinary synchronous comparison needs no deep-clone framework.
+B has a closed bounded typed envelope, exact empty/sliced-byte digest
+oracles and deterministic ownership/order. C has four new precise
+threshold/edge vectors. D distinguishes verification-time evidence from
+fresh receiver effect admission and fixes the exclusive validity horizon.
+
+Executed local design calculations using Python hashlib and Node
+crypto in this review. The seven C inputs matched exact first-eight-byte
+digest and bucket values (0, 4999, 5000, 9999 and the original three).
+Node also confirmed SHA-256 for empty bytes and a sliced view of abc
+against the independently calculated Python values. These are design
+vector calculations, not implementation or native CI tests. No package,
+new workflow, cross-package dependency, or product integration added.
+The next meaningful evidence is the bounded first investigation and,
+if justified, actual installed-package implementation. Further editorial
+passes should address a concrete unresolved finding, not add more
+frameworks or generic plan detail.

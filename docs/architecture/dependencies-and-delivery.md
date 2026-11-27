@@ -262,7 +262,7 @@ published as-is simply because packing succeeded.
 
 | Subject | Initial native evidence if selected | Do not claim |
 | --- | --- | --- |
-| A | Node 24/26 where supported; real browser if selected; two independently wired owner fixtures including plain use, actual CMS alternate/wrong binding at real seams | Cross-runtime identical LLM output, current grants, semantic compatibility |
+| A | Selected supported Node profile(s); real browser only if claimed; two independently wired owner fixtures including plain use, actual CMS alternate/wrong binding at real seams | Cross-runtime identical LLM output, current grants, semantic compatibility |
 | B | Two mechanical owner envelopes; actual digest implementation in each claimed runtime, mutable input and memory-limit controls | Cross-tenant import, sync, filesystem/archive safety, durable import without owner transaction |
 | C | Two real selection seams, independent boundary/golden vectors, exact standard provider or selected algorithm | Sticky reassignment across changed policy, permission or live activation |
 | D | Actual cryptographic adapter, selected issuer/key profile, receiver integration, expiry/rotation/substitution controls and safe diagnostics | Replay prevention, immediate revocation, SPIFFE or federation without separate native evidence |

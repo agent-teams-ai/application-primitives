@@ -240,6 +240,31 @@ with the workspace. Otherwise keep the owner code and record no-package
 or deferred disposition. Do not implement fingerprints, B, C or D under
 the A assignment. Other package investigations require their own scope.
 
+Bound the initial investigation to the D1 existing-owner alternative
+estimate (1–2 engineer-days, including focused review). This is a planning
+budget, not a deadline that justifies a false conclusion. Use the existing
+RunPlan/Runtime documents and two small independent fixtures; no native
+agent, provider calls or whole-product environment is needed to decide
+A's pure comparison contract. If the evidence remains insufficient,
+record the exact missing seam and defer instead of widening the spike.
+
+### Minimal implementation acceptance
+
+| Slice | Required useful end result | Stop at |
+| --- | --- | --- |
+| A1 | One synchronous public comparison; owner spec and two snapshots; detached ordered outcome; real installed usage | No separate admission API, serializer, history or persistence |
+| B1 | Two async public operations over typed in-memory bundles; complete integrity check and detached output bytes | No wire codec, archive, stream, signing or import transaction |
+| C1 | One async selector if the standard option fails the discriminator; versioned assignment and hold/refusal | No provider SDK wrapper alongside custom selection, flag service or state |
+| D1 | One async verifier for an agreed asymmetric JWT profile with bounded trust evidence | No token acquisition, discovery, authorization, federation or human-authentication changes |
+
+The package-level scope and exact proposed oracles live in
+[package contracts](../architecture/package-contracts.md). The first
+public surface may be smaller than the example if the owner decision
+eliminates a use case; changes that alter semantics or safety require
+review, not silent weakening. Do not treat estimated LOC or number of
+tests as an acceptance target. A shorter implementation meeting the
+same contract is preferable.
+
 The selected slice is done only when its README example is exercised
 against actual installed public bytes, its positive and negative contract
 cases pass and the real applicable full gate is observed. Public npm
@@ -282,7 +307,15 @@ candidate API. No new governance schema is required for the packet.
 | P0b source bootstrap | Actual recipe, reviewed plan and receipts, exact manifest/lock, one FMS profile, real Stack projects and actual native gates | No empty features, drifted content pins, unowned sources, duplicate compiler/checker or fake admission |
 | Core implementation | Small named operations, explicit rejection, bounded inputs, private implementation, curated declaration surface | Independent expected outputs, negative controls, no hidden deps or leaks |
 | Installed-candidate qualification | Clean built tarball(s), exact SHA/digest, two independently wired TEST consumers for the shared claim | Correct artifacts/native runtime, optional deps absent, negative contract case and applicable bad binding rejected |
-| Final review and delivery | Exact head evidence, supported profile, limitations, migration note, release decision | No unresolved material findings, all applicable checks pass; postmerge verified separately |
+| Final review and delivery | Exact head evidence, supported profile, limitations, migration note where applicable, release disposition | No unresolved material findings, all applicable checks pass; postmerge verified separately |
+
+Use the existing plan/ADR, PR and check evidence to record checkpoints.
+Do not build a new task state machine, evidence database, mandatory
+manifest or status service. "Implementation ready" describes an
+accepted bounded packet; "TEST qualified" describes an executed exact
+artifact and profile; "admitted/released/adopted" are later owner facts.
+A blocked admission or release does not erase a valid TEST result, and a
+TEST result never bypasses required checks for merging or production.
 
 Use the existing independent review route for implementation. The plan's
 focused author self-reviews and actual limited evidence are recorded in the

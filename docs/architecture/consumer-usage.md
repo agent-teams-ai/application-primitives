@@ -37,7 +37,9 @@ protocol or exhaustive enum. The actual package owns them.
 | D verify | kind=verified; minimal scoped evidence and proof validity | kind=refused for invalid credential; kind=unavailable for unavailable trust evidence |
 
 A's complete flag describes observation coverage, not compatibility.
-Known changes and unknown evidence may coexist. B's envelope is not
+Known changes and unknown evidence may coexist. An empty changes
+array alone is not evidence of completion; use the tagged outcome
+and coverage defined in the package contract. B's envelope is not
 an import receipt. C's hold is an ordinary policy outcome, not an
 exception. D's unavailable/refused distinction is diagnostic and never
 permits an effect. Keep outcome handling explicit at the product boundary.
@@ -192,10 +194,11 @@ if (result.kind === "verified") {
 }
 ```
 
-The actual selected profile defines the trusted time range, claim names,
-algorithm allowlist and key overlap. The receiver's product authorization uses
-current grants, not a boolean derived from the token. It rechecks validity
-at effect admission when needed. No raw token in logging or diagnostics.
+The selected profile defines trusted time range, claims, algorithm and
+key overlap. A verified result is an observation at its verifiedAt;
+the receiver checks fresh time against exclusive usableUntil and
+current trust and grants at effect admission. A delayed async return
+cannot renew evidence or authorize an expired token. No raw token in logging or diagnostics.
 Human-account binding, provider sessions, local-only execution and product
 membership remain their existing owners. If no matching receiver profile
 exists, use the existing narrow owner adapter instead of D.
