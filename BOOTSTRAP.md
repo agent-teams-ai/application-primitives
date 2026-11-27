@@ -21,8 +21,9 @@ is the composition reference inspected at 27dfb4d. Record the exact complete
 document SHA-256, anchor, revision and acceptance decision with the real local
 Host scope. Do not treat this link as a pinned adoption record.
 
-Identity is a useful concrete donor, not a required dependency. Its current
-[PR #2](https://github.com/agent-teams-ai/identity/pull/2) inspected at
+Identity is a useful concrete donor, not a required dependency. Its
+[PR #2](https://github.com/agent-teams-ai/identity/pull/2) implementation
+reference inspected at
 [dc70e20](https://github.com/agent-teams-ai/identity/tree/dc70e20e553d4a604bdf43ca7a90972504f2f91a)
 contains the following patterns:
 
@@ -45,6 +46,12 @@ metadata, release/artifact evidence and exact compatible package engines,
 then select the newest eligible coherent qualified tuple. TypeScript is
 at least 7.0.2 in every executed compiler/parser per central policy. Stack
 owns the compiler/lint/format toolchain; no second compiler route.
+
+The central architecture [PR #472](https://github.com/agent-teams-ai/.github/pull/472)
+is now merged at 8636f328; it records conditional workspace design,
+not actual tooling or admission. The Identity PR has advanced since
+the historical donor revision above; refresh source and published
+package eligibility at execution rather than silently copying pins.
 
 The central [Stack catalog PR #474](https://github.com/agent-teams-ai/.github/pull/474)
 is open at this inspection, not accepted policy. Use the central maintained

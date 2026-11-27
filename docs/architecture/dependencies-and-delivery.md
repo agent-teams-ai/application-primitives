@@ -85,7 +85,7 @@ products / disposable consumers
 
 behavior-revisions  -> standard portable language APIs
 portable-data       -> standard portable APIs + selected digest adapter
-rollout-selection   -> standard provider or selected deterministic hash mechanism
+rollout-selection   -> selected standard digest API (only if C1 is justified)
 workload-identity   -> selected JOSE/protocol dependency in its adapter
 
 developer tooling -> Foundation / Stack / FMS / GM Conformance (dev only)
@@ -150,7 +150,9 @@ No LMU runtime import from A/B/C/D in the initial profiles.
 ## 4. Development before public npm release
 
 Keep normal public package imports; use one pnpm workspace with explicit
-workspace protocol for genuine internal edges. Maintain exact catalog,
+workspace protocol for genuine internal edges. There are none between
+A/B/C/D in the first profiles; do not introduce workspace dependencies
+to simulate an architecture graph. Maintain exact catalog,
 frozen native lock and trusted build. See [pnpm workspaces](https://pnpm.io/11.x/workspaces).
 
 | Mode | Contract |
@@ -216,6 +218,13 @@ mechanisms. For each new package, add only its actual manifest/catalog
 edges, feature ownership, compiler/test roots and independent fixture.
 One reviewable root integration change is enough; no per-package copy of
 CI, no global registry of package lifecycles, no new affected-build engine.
+Reuse the smallest test runner and fixture route supported by the chosen
+Stack/Foundation cohort. Parameterize repetitive input cases, not expected
+answers. Share mechanical pack/install orchestration only when useful;
+keep separate owner fixture code, input and expected output. One exact
+artifact may serve both consumers and multiple supported environments
+where proven; do not rebuild or run an identical matrix twice simply
+because both are listed as qualifications.
 Use package-level version changes without forcing unrelated releases.
 
 Keep mechanical contract cases and installed usage in the library;

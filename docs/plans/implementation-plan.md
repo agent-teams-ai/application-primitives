@@ -15,10 +15,11 @@ portability, predictable recovery and low coupling. Shared source and tooling
 are economical; independent packages and release versions prevent a monolith.
 
 This elaborates the central
-[evolution library plan](https://github.com/agent-teams-ai/.github/blob/c9ec1002623fe51635206bbb802a7698201ca927/docs/architecture/evolution-library-delivery-plan.md)
-([PR #472](https://github.com/agent-teams-ai/.github/pull/472), unmerged at
-inspection). The central record is ecosystem direction, not adopted runtime
-policy. [Bootstrap](../../BOOTSTRAP.md) owns actual tooling adoption; the
+[evolution library plan](https://github.com/agent-teams-ai/.github/blob/8636f328f4ac7b1b6eeb764d1414391849fdc783/docs/architecture/evolution-library-delivery-plan.md)
+([PR #472](https://github.com/agent-teams-ai/.github/pull/472), now merged).
+The central document retains proposed, conditional architecture semantics;
+its merge does not select a package API, tooling tuple or production
+adoption. This repository owns the concrete implementation handoff. [Bootstrap](../../BOOTSTRAP.md) owns actual tooling adoption; the
 [package contracts](../architecture/package-contracts.md) own bounded proposed
 semantics and scenarios; [dependencies and delivery](../architecture/dependencies-and-delivery.md)
 owns the workspace and installed-consumer mechanism.
@@ -248,6 +249,38 @@ agent, provider calls or whole-product environment is needed to decide
 A's pure comparison contract. If the evidence remains insufficient,
 record the exact missing seam and defer instead of widening the spike.
 
+### First investigation: two concrete owner mappings
+
+Use actual owner vocabulary rather than inventing a shared Run model.
+The sources in section 2 establish where these concepts belong, not an
+already implemented common API. These are proposed disposable fixtures,
+not observed product data. They need no provider, database or GM wiring.
+
+| Owner | Compared keys (illustrative owner-local mappings) | Before -> after | Independently expected result |
+| --- | --- | --- | --- |
+| Orchestrator RunPlanVersion | topology-reference, resilience-policy snapshot revision | T1/P1 -> T1/P2 under one run evidence scope | topology unchanged; policy changed; complete |
+| Runtime generation/binding | requested binding revision, observed binding revision | B1/B1 -> B1/explicitly unknown under one session evidence scope | requested unchanged; observed unknown; incomplete |
+
+Use real owner fields when the dependent source is available. Runtime
+generation, public epoch, custody and fences are not interchangeable
+with the binding reference; they must not become an ordering or
+compatibility claim. Fixture scopes and keys are local to each owner;
+do not compare the two fixture families to each other. Compare the
+smallest owner-local typed-ref solution against A1, including missing
+required keys, wrong scope and unknown vs known. If owner checks already
+suffice, record reuse/defer; do not build a package just to reproduce
+these examples. If both need the same nontrivial validation and
+incomplete-evidence semantics, propose only that shared operation.
+
+The tuple key shape in A1 is a candidate, not a requirement to introduce
+three new identity types in each product. If a single owner-issued
+opaque key under the existing scope/spec is sufficient for all selected
+cases, choose that simpler representation in D1 before freezing the
+API; preserve exact identity, closed membership and deterministic
+ordering. Do not support both key representations or write a migration
+for a never-released sketch. Adjust examples and oracles together when
+the decision is selected.
+
 ### Minimal implementation acceptance
 
 | Slice | Required useful end result | Stop at |
@@ -316,6 +349,10 @@ accepted bounded packet; "TEST qualified" describes an executed exact
 artifact and profile; "admitted/released/adopted" are later owner facts.
 A blocked admission or release does not erase a valid TEST result, and a
 TEST result never bypasses required checks for merging or production.
+Resolve ordinary private code/layout choices in implementation review.
+Reserve owner decisions for public semantics, compatibility, authority,
+dependency or supported-runtime changes; do not create a separate ADR
+or approval for every private helper or test.
 
 Use the existing independent review route for implementation. The plan's
 focused author self-reviews and actual limited evidence are recorded in the

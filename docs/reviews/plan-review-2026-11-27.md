@@ -163,3 +163,32 @@ The next meaningful evidence is the bounded first investigation and,
 if justified, actual installed-package implementation. Further editorial
 passes should address a concrete unresolved finding, not add more
 frameworks or generic plan detail.
+
+## Pass 9 — first actionable investigation and current owner alignment
+
+Re-read the prior plan at 7e66380. Central evolution PR #472 is now
+merged at 8636f328; the landed plan still proposes conditional
+packages, and central #447/#474 remain open at inspection. Updated
+the canonical reference and distinguished merged architecture guidance
+from accepted implementation contracts. Identity #2 had advanced to
+273779ac; historical donor examples remain exact pinned observations.
+
+Mapped the first two A investigation journeys to existing RunPlan
+topology/policy and Runtime binding evidence, without assuming the
+proposed comparison is necessary. Added an explicit simpler-key
+alternative before API freeze; no dual API or speculative migration.
+Removed ambiguity about B creation vs verification, C dependency
+closure, D trust availability and key refusal, and mechanical test
+orchestration vs independent fixture evidence. No estimates, package
+graph, runtime scope or required tooling rules were expanded.
+Routine private code choices do not require new ADRs.
+
+Recomputed the seven documented rollout vectors and two SHA-256
+byte vectors in the local environment with Python hashlib/struct
+and Node v22.16.0 crypto/Buffer. All full digests and integer buckets
+matched the documented witnesses; empty and sliced abc digests
+matched. These were design calculations, not installed package tests
+or qualification on the selected Node/Stack cohort. No independent
+review was submitted at inspection. Further plan editing should
+address a concrete finding; the next evidence-bearing action is the
+bounded A investigation when implementation is assigned.

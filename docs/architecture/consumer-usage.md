@@ -63,6 +63,7 @@ and comparison. Illustrative single-call usage:
 ```ts
 import { compareRevisionSets } from "@agent-teams/behavior-revisions";
 
+// Tuple-key candidate; simplify consistently if D1 selects owner-issued keys.
 const key = { authority: "orchestrator", kind: "instructions", subject: "lead" };
 const spec = {
   comparisonContract: { id: "run-evidence", revision: "1" },
@@ -271,6 +272,12 @@ pnpm add --ignore-scripts "$PACKAGE_TARBALL"
 
 The producer check/build and pack must yield real dist JS/declarations and
 the intended manifest; confirm the archive contains only admitted files.
+For an initial private package, use the existing authorized repository
+read/CI artifact route, not public npm or a new registry. Pin source
+and digest; stage only the selected artifact and genuine transitive
+unpublished dependencies. Do not expose private retrieval credentials
+to candidate build/install scripts. Qualify in an isolated consumer
+without source checkout aliases and retain the artifact identity.
 Record digest, version, source/toolchain/lock and complete transitive
 artifacts. Consumer executes its real check and actual public import, not
 checkout source aliases. For repeatable TEST CI, stage the same verified
