@@ -14,6 +14,7 @@ runtime, a common business domain or mandatory dependencies for every product.
 - [Package contracts and qualification scenarios](docs/architecture/package-contracts.md)
 - [Dependency, composition and delivery architecture](docs/architecture/dependencies-and-delivery.md)
 - [Repository bootstrap](BOOTSTRAP.md)
+- [Three-pass plan self-review](docs/reviews/plan-review-2026-11-27.md)
 - [Agent instructions](AGENTS.md)
 
 The proposed first package is Behavior Revisions, conditional on useful shared

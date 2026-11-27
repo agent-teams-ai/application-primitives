@@ -24,10 +24,12 @@ Use a closed, bounded data-only reference set; no global registry or
 fingerprint in A1. Candidate semantics (to freeze with real fixtures):
 
 - Each reference key contains an explicit owning authority namespace, kind,
-  and opaque subject ID. A set has an explicit comparison scope supplied by
-  the consumer; compare only matching scopes. Owner semantic types are mapped
-  by the owner, not replaced. Requested/observed references are separate
-  sets or explicitly distinct key roles, never one value overwriting another.
+  and opaque subject ID. A set carries a consumer-owned comparison-contract
+  identity and revision, plus comparison scope; require exact equality of
+  these coordinates and the required-key definition before comparison.
+  An authority/tenant-specific scope is an opaque binding, not a grant.
+  Owner semantic types are mapped by the owner, not replaced.
+  Requested/observed references are separate sets or explicit key roles.
 - A slot has a known exact revision string or an explicit unknown state.
   Required keys and supported schema are defined by the consuming contract.
   Missing required key, unknown revision and unsupported shape are distinct.
@@ -43,18 +45,22 @@ fingerprint in A1. Candidate semantics (to freeze with real fixtures):
   ordinal key comparison; meaningful ordered tool or prompt sequences are
   represented by the owner's opaque version reference, not reordered here.
 - Compare known values only for the exact same key. Report added/removed/
-  changed/unchanged/unknown separately. If either side lacks the required
-  observation, overall completeness is incomplete; never report "same
-  behavior" because two unknown fields happen to be equal. Structural
-  comparison is not semantic compatibility or current authorization.
+  changed/unchanged/unknown separately. Unknown on either side is reported separately (required vs optional according
+  to the selected owner contract); no overall equality claim while any
+  compared observation is unknown. The result distinguishes an exact
+  structural match of observed refs, differences and incomplete evidence.
+  A missing required key rejects admission, not just the comparison.
+  Structural equality is not semantic compatibility or current authorization.
 - Initial fixture envelope candidate: at most 128 keys, bounded UTF-8
   identifiers (256 bytes per coordinate), bounded revision (512 bytes),
   128 KiB encoded input and bounded output. Validate before expensive work;
   select exact limits from actual fixture needs and document rejection.
-  Do not promise arbitrary object admission: A1 accepts trusted typed values
-  after bounded validation; any untrusted wire decode has its own strict
-  owner adapter. No ambient clock, random value, database, I/O or async
-  factory for this pure operation.
+  Bound output by both sets (at most twice the admitted entry count).
+  Reject lone UTF-16 surrogates if strings cross a UTF-8 contract; do not
+  silently replace them. A1 accepts trusted plain typed data after bounded
+  validation, not arbitrary getters, Proxy, shared mutable memory or hostile
+  objects; untrusted wire decode has its own strict owner adapter.
+  No ambient clock, random value, database, I/O or async factory.
 
 Illustrative API shape, not an API freeze:
 
@@ -73,14 +79,19 @@ type RevisionEntry = Readonly<{
 }>;
 type RevisionSet = Readonly<{
   schemaVersion: 1;
+  comparisonContract: Readonly<{ id: string; revision: string }>;
   scope: string;
   entries: readonly RevisionEntry[];
 }>;
 ```
 
-Proposed operations: admitRevisionSet with owner-defined required keys/scope
-and typed invalid/incomplete outcomes; compareRevisionSets with exact scope
-validation and change evidence. Never export a "compatible" boolean. Public
+Proposed operations: admitRevisionSet with owner-defined required keys,
+comparison contract and scope, returning an owned immutable accepted value or
+typed refusal; compareRevisionSets over accepted snapshots returns change and
+completeness evidence or incompatible-comparison refusal. A serialized or
+caller-fabricated structural value is revalidated at admission; TypeScript
+types alone do not establish an authentic snapshot. Never export a
+"compatible" boolean. Public
 input/output and failure types are owned by the feature; private indexing and
 sorting remain private. If serialization is required later, separately choose
 a strict canonical input encoding and domain-separated digest. Reuse
@@ -109,7 +120,7 @@ where required. No digest of arbitrary JS objects; a fingerprint is not a grant.
 | Run fixture captures plan P1, instructions I2 and strategy S3; P2 changes I2 -> I3 | Only instructions reference changed; RunPlan authority remains owner-local |
 | Runtime fixture captures requested harness H and observed binding B; observed B missing after reconnect | Incomplete, no "same" assertion or permission inferred |
 | Unordered keys reordered; same entries | No changed values, deterministic output |
-| Duplicate key, wrong scope, unsupported version, missing required key | Explicit refusal, no partial accepted set |
+| Duplicate key, wrong scope/contract revision, mismatched required-key definition, unsupported version, missing required key | Explicit refusal, no partial accepted set |
 | Unknown on both sides, known vs unknown | Incomplete with unknown evidence |
 | Mutate original array/entry after admission | Admitted value/result unchanged |
 | Ambiguous separators, distinct owners, Unicode and limit boundary | No identity alias; exact documented order or refusal |
@@ -145,20 +156,31 @@ implementations; no cryptographic algorithm implementation.
 
 Candidate initial limits: manifest 64 KiB, up to 64 payloads, individual
 payload at most 4 MiB, total at most 16 MiB; tune from fixtures before
-contract freeze. B1 exposes verified byte copies or bounded staging handles
-only after checking every expected payload and rejecting extra/missing,
-duplicate, length or digest mismatch. No partial import on validation error.
-Do not reread a mutable provider after verification; consumer uses the exact
-verified bytes. Account for input, staging and output memory together.
+contract freeze. B1 copies bounded payload bytes into owned staging before any asynchronous
+digest work; reject shared-backed buffers and unsupported source shapes.
+Verify every expected payload against that owned copy and reject extra/
+missing, duplicate, length or digest mismatch. No partial import on error.
+Keep staged bytes private; no alias to internal mutable TypedArray is returned.
+If an API returns a defensive copy, the trusted caller owns that copy and
+must not mutate it before consuming; receiver must re-verify or keep private
+staging custody at a stronger/adversarial boundary. A readonly TypeScript
+type cannot make bytes immutable. Account for input, staging, digest
+working buffers and output memory together.
 Reject unrecognized required schema/algorithm and over-budget work before
 allocating large output. If accepting JSON text, bound and validate it
 including duplicate keys and unknown required fields. Digest integrity
 does not authenticate source or authorize import.
 
-Proposed API: createManifest over admitted exact payload bytes or owner
-verified descriptors; verifyBundle over bounded manifest and payloads
-returns typed verified result or refusal. No filesystem operation, database,
-compression, network, async stream or implicit migration in B1. The receiver
+Proposed API: createManifest from owned snapshots of admitted actual payload
+bytes; verifyBundle over bounded manifest and payloads returns a typed
+verified handle/result or refusal. An owner descriptor alone is not evidence
+that a payload was verified. Use a maintained SHA-256 implementation
+(e.g. a supported Web Crypto profile) rather than a new crypto engine;
+digest evaluation may be async, but no stream, filesystem, database,
+compression, network or implicit migration is introduced. Manifest trust
+is separate from payload integrity: the receiver compares authenticated
+manifest/owner scope against its authorized import intent. Do not infer
+source authenticity from a self-supplied manifest and its own checksums. The receiver
 checks fresh authorization, target mapping and deletion/retention semantics
 before its own transaction. Unknown commit must reconcile original import
 identity. Do not call a verified-bundle result "import succeeded".
@@ -214,12 +236,20 @@ unsupported revision, sum/weight range and maximum counts before selection.
 Candidate profile: fixed stable ordinal candidate order, integer basis
 points totaling 10,000, explicit default/hold outcome from owner policy,
 bounded target keys and finite candidate count. Select and record one
-versioned bucketing algorithm after independent golden vectors; standard
-hash implementation, unambiguous encoding/framing, fixed integer conversion,
-no locale ordering or floating threshold error. Do not improvise a
-cryptographic access policy. Cohort namespace remains stable across a
-compatible rollout; reweighting or candidate ordering changes can move
-targets. Do not claim sticky assignment across policy changes: products
+versioned bucketing algorithm after independent golden vectors; one concrete
+candidate for review is SHA-256 of a versioned domain label plus
+length-framed UTF-8 scope, cohort namespace and target key, with the first
+eight bytes read as unsigned big-endian integer u and bucket
+`floor(u * 10000 / 2^64)` using exact integer arithmetic. No policy revision
+or changing candidate weights in that seed. Compare bucket against cumulative
+integer thresholds in the selected ordinal candidate-ID order. If the chosen
+candidate is currently ineligible, return hold; do not redistribute silently.
+Reject inconsistent policy (unknown IDs or total allocation not 10,000).
+Reuse standard crypto, not a custom hash; qualify the precise encoding,
+integer conversion and independently authored vectors before freezing.
+Cohort namespace remains stable across compatible rollout; reweighting or
+candidate changes can move targets. Do not use this public hash as a security
+control or assume an adversarially chosen key is randomly assigned. Do not claim sticky assignment across policy changes: products
 persist previous assignment if they need it and explicitly govern migration.
 Do not use tenant identifiers as proof of eligibility or put raw sensitive
 target IDs into logs/metrics. Security revocation is evaluated at owner and
@@ -272,9 +302,13 @@ issuance, validation and delegated authorization.
 One selected workload JWT verification profile, no token issuance/exchange,
 remote discovery or refresh service in initial scope. Use maintained JOSE
 library through an owned adapter. Owner supplies trusted issuer, exact
-intended audience, permitted algorithms, required token purpose/type,
-subject mapping and issuer-bound key source. Explicit time/clock skew policy,
-maximum token age/lifetime and key freshness are bounded. Treat all header
+intended audience semantics (including multi-audience policy), permitted
+algorithms, required token purpose/type, subject mapping and issuer-bound key
+source. The receiver supplies trusted verification time; never accept a
+timestamp from the request as authority. Bound accepted token size, claim
+shape, clock skew, maximum token age/lifetime and key freshness for the
+selected profile; explicitly require exp and the issuer's required time
+claims, including iat when age is enforced. Treat all header
 and claim inputs as untrusted; never fetch a URL from token header or
 untrusted claims. No dynamic algorithm/key/issuer selection from attacker
 input. Exact claim mapping and required claims depend on the chosen issuer
@@ -289,10 +323,16 @@ Proposed port: verifyWorkloadCredential(token, explicit trust policy,
 verification time) -> verified scoped identity evidence or typed refusal/
 unavailable. Token parser/crypto, trust/key source and time binding are
 explicit; key cache only if actual owner provides lifecycle and freshness.
-Static trusted key set is sufficient for initial bounded verifier; rotation
-is owner-controlled replacement and qualified at receiving integration.
-Never accept a stale key merely to keep service available; select exact
-supported refresh/revocation behavior with issuer owner. Distinguish valid
+Static trusted key set is sufficient for initial bounded verifier; bind
+a single verified immutable issuer/keyset revision for the verification
+attempt. Select accepted JOSE algorithms and key types from trusted policy,
+reject unsupported critical headers and attacker-selected key material.
+Rotation is owner-controlled replacement; verify new-key acceptance,
+retired-key rejection according to explicit overlap policy and uncertain
+availability. A verified observation cannot extend old grants: receiver
+rechecks current authority at actual effect admission. Never accept a stale
+key merely to keep service available; define exact freshness and overlap
+with issuer owner. Distinguish valid
 credential proof from receiver authorization. If a token is replayable until
 expiry, state that; do not claim replay prevention or immediate revocation.
 Proof-of-possession, transport binding, workload federation, token exchange
@@ -315,6 +355,10 @@ discovery in D1. A credential cannot authorize its own grant. If only
 one issuer/receiver needs special rules or existing JOSE adapter suffices,
 retain owner-local adapter. Real native federation or revocation beyond
 D1 is not proven by static vectors.
+
+**Stop rule:** if there are no matching issuer/receiver semantics or a
+maintained protocol adapter suffices, do not create a package. No public
+credential-verification API until the selected threat profile is reviewed.
 
 ## Shared qualification rules
 

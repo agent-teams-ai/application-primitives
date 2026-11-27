@@ -183,3 +183,22 @@ declaration/runtime API, native qualification, independent review and
 required protected checks. Add versioned compatibility baseline and migration
 note when applicable. Publish individually; no forced lockstep versions.
 Public API evolution and removal of donor copies are owner decisions.
+A private workspace root never publishes. For a package intended for
+publication, explicitly review its manifest publication settings, scope,
+access, license and version; a locally private TEST package cannot be
+published as-is simply because packing succeeded.
+
+## 6. Native qualification matrix
+
+| Subject | Initial native evidence if selected | Do not claim |
+| --- | --- | --- |
+| A | Node 24/26 where supported; real browser if portable browser profile selected; one plain and two independently wired owner fixtures, actual CMS alternate/wrong binding | Cross-runtime identical LLM output, current grants, semantic compatibility |
+| B | Two mechanical owner envelopes; actual digest implementation in each claimed runtime, mutable input and memory-limit controls | Cross-tenant import, sync, filesystem/archive safety, durable import without owner transaction |
+| C | Two real selection seams, independent boundary/golden vectors, exact standard provider or selected algorithm | Sticky reassignment across changed policy, permission or live activation |
+| D | Actual cryptographic adapter, selected issuer/key profile, receiver integration, expiry/rotation/substitution controls and safe diagnostics | Replay prevention, immediate revocation, SPIFFE or federation without separate native evidence |
+
+For each claimed platform use the real selected runtime and installed bytes;
+a browser bundle compile alone is not browser qualification. Independent
+consumer fixtures must differ in ownership and useful behavior, not just
+folder names. Reuse identical evidence when inputs are demonstrably identical;
+do not turn this table into a mandatory cross-product runtime test fleet.

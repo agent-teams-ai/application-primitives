@@ -1,0 +1,59 @@
+# Application Primitives plan self-review
+
+Date: 2026-11-27. Scope: review of the planning-only source at
+[3cdb900](https://github.com/agent-teams-ai/application-primitives/tree/3cdb90076102ac8b091df1511864cb8ef724ce13)
+and corrections in the subsequent commit. Three focused passes performed
+by the author, not three independent reviewers. No production code,
+runtime test, CI qualification, package publication, or accepted ADR
+is established by this document.
+
+## Pass 1 — ownership, dependencies and scope
+
+- Checked the four candidate owners against the source references in the
+  [implementation plan](../plans/implementation-plan.md). GM, EF, LMU,
+  Platform, Identity and product authorities are preserved; no common
+  domain or runtime package. Separate Task Verification from general
+  evaluation; keep synchronization in the delegated workstream.
+- The default graph contains zero required candidate-to-candidate edges.
+  A plain consumer does not need GM runtime; use our FMS and actual CMS
+  seams without duplicating their checker or forcing pure functions
+  through a module factory. Optional entrypoints alone cannot guarantee
+  package-level isolation.
+- Corrected the no-package disposition: if A is unnecessary, do not block
+  a justified independent B/C/D or fabricate a package to bootstrap.
+  Added exact checkpoint packet and concrete stop rule for every candidate.
+
+## Pass 2 — adversarial semantics and security
+
+| Finding | Correction in package contracts |
+| --- | --- |
+| A comparison scope alone can conflate different required-reference schemas | Bind comparison-contract identity/revision and exact required key definition; unknown values do not imply equality; bound admission and output |
+| B verified mutable bytes can change after validation; self-supplied hash is not source trust | Snapshot actual bytes, reject shared buffers, retain owned staging and verify exact payload, distinguish authenticated intent and receiver transaction |
+| C unspecified bucket encoding and policy revision can silently reshuffle cohorts or redistribute ineligible targets | Candidate versioned hash/framing and exact integer thresholds, stable namespace/seed, explicit hold, independent golden vectors; no security claim |
+| D old or attacker-selected verification time/keys can accept invalid credentials | Receiver-supplied time, bounded input, issuer-bound keyset revision, explicit JWT profile and rotation, independent receiver authorization, no raw credential diagnostics |
+
+These are design corrections, not executed adversarial tests. The
+[package contracts](../architecture/package-contracts.md) require real
+negative oracles for each claim before implementation qualification.
+
+## Pass 3 — delivery, maintainability and bootstrap
+
+- Cross-checked the initial repository-local docs against Identity PR #2
+  source, central main, GM CMS and Foundation source observations in
+  [BOOTSTRAP](../../BOOTSTRAP.md). Source manifest versions do not establish
+  release eligibility. Open central #447 is a real admission compatibility
+  question, not a reason to fake a pass or downgrade.
+- Recalculated conditional totals from all five rows: 2,300–5,100
+  implementation/tooling LOC, 3,450–7,300 tests, 1,000–2,100 docs/config;
+  first A + bootstrap 2,050–4,400 total LOC. These are ranges, not quotas.
+- Added a native evidence matrix, precise pre-publication manifest
+  decision and explicit separation of npm publication, exact TEST
+  integration and production adoption. No new runtime delivery framework.
+- Initial read-back verified seven files, 873 lines, final newlines,
+  balanced fenced blocks, no trailing whitespace and 19 resolved local
+  file links. Repeat structural checks after corrections before handoff.
+
+Remaining decisions: exact first consumer seams, package API and limits,
+current supported tooling cohort and admission, and optional B/C/D
+profiles. The first implementation must resolve its own packet and
+independently review actual code; unrelated future profiles are not gates.

@@ -58,6 +58,11 @@ the actual admitted compatible route. Recheck these PRs before execution.
 
 ## P0: materialize only the first useful package
 
+Planning files may exist before production bootstrap. This document does
+not select a package version, register a fake module or make a claim that
+an unconfigured repo already complies. The first materialized package may
+be A or another justified candidate if A's discriminator fails.
+
 1. Refresh the authoritative sources, releases, supported toolchain tuple,
    and central registration inventory. Classify this repo with its actual
    producer/consumer responsibilities through the central owner; no fabricated

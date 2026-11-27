@@ -78,8 +78,8 @@ accepted product ADR.
 | Separate repo per candidate | 0–150 / 150–350 / 3–6 per repo | 7/8/6 | Administrative/trust isolation; extra admission, release and source coordination |
 | One aggregate package | 100–300 / 150–400 / 1–3 | 3/5/5 | Couples optional dependencies and versions; reject if installing A loads security SDK |
 
-D0 is the owner's selected direction from this conversation; exact package
-names and adoption are still proposals. Split when ownership, security,
+The owner created this workspace for the proposed multi-package direction;
+exact package names and adoption remain proposals. Split when ownership, security,
 runtime or release needs justify it; preserve import names and history.
 
 ### D1 — Behavior Revisions
@@ -144,7 +144,9 @@ credentials store, authorization engine or replacement for Identity.
 | P5 | Release/adopt selected packages individually, or continue exact TEST integration without public release | Public exports, compatibility, exact artifacts, protected release and consumer-owned adoption |
 
 P1 and P2 are one useful vertical slice; phase labels do not justify empty
-PRs or packages. P0a design and existing Engineering Foundation/eval work can
+PRs or packages. If A is eliminated, select the next independently justified
+B/C/D seam before materializing P0b; do not invent A just to fill the workspace.
+P0b and packed qualification then apply to that actual first package. P0a design and existing Engineering Foundation/eval work can
 run independently. Do not block a product's unrelated work on B/C/D or
 stronger live, offline or native profiles. When a candidate is eliminated,
 retain a short reason and actual owner reuse route. One coherent Draft PR
@@ -169,7 +171,33 @@ reliability. Reuse can eliminate B/C/D or even A. Actual integrations,
 additional native targets and security profiles are separately estimated.
 Existing released Foundation/GM implementation is not included.
 
-## 6. Definition of done and review
+## 6. Implementation handoff and checkpoints
+
+Before dependent implementation, put a short decision packet in the owning
+plan or ADR: exact consumer sources and owner, one real behavior, supported
+profile, required and unsupported inputs/limits, API sketch, concrete
+dependency closure, strongest existing alternative and first positive and
+rejecting oracles. Include the decision identity and selected source/toolchain
+pins in its Draft PR. A package name is not permission to implement every
+candidate API. No new governance schema is required for the packet.
+
+| Checkpoint | Implementer output | Reviewer checks |
+| --- | --- | --- |
+| A0 or first selected discriminator | Two independently specified use cases; existing code/library inventory; actual common operation or no-package result | Same semantics rather than similar field names; no duplicate GM/owner authority |
+| P0b source bootstrap | Actual recipe, reviewed plan and receipts, exact manifest/lock, one FMS profile, real Stack projects and actual native gates | No empty features, drifted content pins, unowned sources, duplicate compiler/checker or fake admission |
+| Core implementation | Small named operations, explicit rejection, bounded inputs, private implementation, curated declaration surface | Independent expected outputs, negative controls, no hidden deps or leaks |
+| Installed-candidate qualification | Clean built tarball(s), exact SHA/digest, two real independently wired TEST consumers | Correct artifacts and native runtime, optional deps absent from ordinary consumer, bad binding/contract rejected |
+| Final review and delivery | Exact head evidence, supported profile, limitations, migration note, release decision | No unresolved material findings, all applicable checks pass; postmerge verified separately |
+
+Use the existing independent review route for implementation. Three focused
+self-review passes for the plan (ownership/dependency, adversarial semantics,
+delivery/tooling) are recorded separately in the
+[review record](../reviews/plan-review-2026-11-27.md). This planning review
+is not independent review, production or native execution evidence. Do not
+wait for a future optional package when the selected slice already has a
+complete path.
+
+## 7. Definition of done and review
 
 For each selected package: accepted bounded semantics; no duplicate owner;
 strict actual FMS/CMS scope; clean public declaration graph; exact package
