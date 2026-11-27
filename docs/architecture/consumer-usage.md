@@ -33,7 +33,7 @@ protocol or exhaustive enum. The actual package owns them.
 | --- | --- | --- |
 | A compare | kind=compared; complete; ordered changes containing key and status | kind=refused; invalid-input, scope/contract-mismatch |
 | B create/verify | kind=created or verified; bundle with normalized manifest and byte copies | kind=refused; limit, unsupported-envelope, payload-mismatch |
-| C select | kind=selected; candidateId, policyRevision, algorithmRevision; or kind=hold with valid policy/algorithm evidence | kind=refused; invalid-policy or unavailable digest/provider, no hidden fallback |
+| C select | kind=selected; candidateId, policyRevision, algorithmRevision; or kind=hold with valid policy/algorithm evidence | kind=refused; invalid-policy or unavailable digest, no hidden fallback |
 | D verify | kind=verified; minimal scoped evidence and proof validity | kind=refused for invalid credential; kind=unavailable for unavailable trust evidence |
 
 A's complete flag describes observation coverage, not compatibility.
@@ -110,10 +110,13 @@ const exported = await createBundle({
     { id: "project-record", schema: "project/v1", bytes: projectBytes },
   ],
 });
-// exported.kind is "created" or "refused"
+if (exported.kind === "created") {
+  // The trusted caller owns exported.bundle and its byte copies.
+  // The owner chooses any selected encoding/transport.
+}
 
 // On the receiving side, after decoding bounded input:
-const verified = await verifyBundle(receivedBundle);
+const verified = await verifyBundle(receivedBundle); // decoded owner input
 if (verified.kind === "verified") {
   // trusted receiver validates the verified manifest against authorized intent,
   // checks fresh grants and deletion policy, then commits using its own

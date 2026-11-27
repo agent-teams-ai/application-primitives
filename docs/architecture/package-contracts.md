@@ -49,9 +49,12 @@ fingerprint in A1. Candidate semantics (to freeze with real fixtures):
   invalid or out-of-scope identities, extra/unknown required fields and
   malformed values. No locale-dependent sorting, delimiter collision or
   Unicode normalization alias.
-- Set order is not semantic order. Deterministic output uses documented
-  ordinal key comparison; meaningful ordered tool or prompt sequences are
-  represented by the owner's opaque version reference, not reordered here.
+- Set order is not semantic order. Compare tuple coordinates authority,
+  kind, subject in that order using raw UTF-16 code-unit ordering.
+  A bounded nested Map or sorted tuple comparison is sufficient; never
+  concatenate ambiguous separators. Meaningful ordered tool/prompt
+  sequences are represented by the owner's opaque revision. No general
+  canonicalizer or graph traversal.
 - Compare only exact keys. Absent/known is added, known/absent is removed,
   known/known is unchanged or changed by exact opaque string equality.
   Absent/absent optional keys need no result. If either side is explicitly
@@ -102,8 +105,10 @@ validates and copies the trusted plain spec and both snapshots, then
 returns compared change/completeness evidence or a typed refusal. The spec contains contract
 id/revision, scope, requiredKeys and optionalKeys. Comparison validates both
 values against this same owner spec; no opaque snapshot handle, cache or
-registry required. Keep admitRevisionSet internal initially; publish it only
-if independent admission/capture is a demonstrated separate use case.
+registry required. Keep validation internal; publish a separate admission operation only
+if independent capture is a demonstrated separate use case. Use one
+straightforward bounded map/sort pass, not a dependency graph or
+optimization for unbounded histories.
 A serialized or caller-fabricated structural value must be validated again;
 TypeScript types alone are not proof of provenance. Never export a
 "compatible" boolean. Public input/output and failure types belong to the
@@ -133,7 +138,7 @@ where required. No digest of arbitrary JS objects; a fingerprint is not a grant.
 
 | Case | Independent expected result |
 | --- | --- |
-| Run fixture captures plan P1, instructions I2 and strategy S3; P2 changes I2 -> I3 | Only instructions reference changed; RunPlan authority remains owner-local |
+| Run fixture compares instructions I2 and strategy S3 recorded by P1 against I3 and S3 recorded by P2; plan identity itself is not a compared key | Instructions changed, strategy unchanged; promotion and authority remain owner-local |
 | Runtime fixture captures requested harness H and observed binding B; after reconnect B is explicitly unknown | Incomplete, no "same" assertion or permission inferred; omitted required B is refused |
 | Unordered keys reordered; same entries | No changed values, deterministic output |
 | Duplicate entry/spec key, overlap of required and optional keys, wrong scope/contract revision, unsupported version, missing required key | Explicit refusal; a changed spec with a reused revision remains an owner contract violation |
@@ -161,12 +166,20 @@ public format with the separate offline-first workstream first.
 
 ### First profile (B1)
 
-Start with bounded in-memory byte payloads, not filesystem paths or archive
-extraction. Manifest v1 proposes an envelope format identifier, an opaque
-export identity, owner/format/schema coordinates, an explicit ordered or
-unordered convention (recommend unordered unique logical payload IDs), and
-a list of logical payload ID, format/schema reference, exact byte length and
-algorithm-tagged SHA-256 (lowercase 64-hex digest for B1). Use unique bounded
+Start with bounded in-memory byte payloads, not paths or archive
+extraction. Proposed typed envelope (not a wire-format commitment):
+
+| Field | Meaning |
+| --- | --- |
+| manifest.schemaVersion | Exact envelope version 1 |
+| manifest.exportId, owner | Bounded opaque owner-issued refs, not credentials |
+| manifest.format | Owner format id/revision |
+| manifest.digestAlgorithm | Exact sha256 in B1 |
+| manifest.payloads | Unique descriptors: id, owner schema ref, byteLength, lowercase 64-hex digest |
+| bundle.payloads | Matching unique id and actual Uint8Array bytes |
+
+One envelope version and digest discriminator; no per-product schema
+registry. Creation computes lengths/digests rather than trusting claims. Use unique bounded
 opaque logical IDs, not paths; canonical presentation orders IDs by ordinal
 comparison. Product metadata is a versioned owner extension only if an
 actual reader needs it. No filesystem interpretation, recursive discovery,
@@ -180,18 +193,23 @@ Candidate initial limits: aggregate manifest metadata 64 KiB of UTF-8
 strings plus bounded field/count overhead, up to 64 payloads, individual
 payload at most 4 MiB, total at most 16 MiB; a selected wire decoder also
 bounds encoded input separately. Tune from fixtures before contract freeze.
-B1 validates counts/lengths before allocating, snapshots all manifest
-fields and payload bytes before any asynchronous digest work, rejects
-shared-backed buffers, detached/unsupported input shapes and invalid
-numeric sizes (non-finite, negative or non-integer).
+B1 checks counts, metadata budget, safe integer sizes and total before
+copying. Snapshot all manifest fields and bytes before asynchronous
+digest work. Reject shared-backed, detached and unsupported input;
+zero-length ordinary payloads are valid. Hash the view's bytes, not
+its entire backing buffer. Trusted plain in-process input is the
+contract; the owner bounds and decodes hostile transport bodies first.
 Verify every expected payload against that owned copy and reject extra/
 missing, duplicate, length or digest mismatch. No partial import on error.
-Keep staged bytes private; no alias to internal mutable TypedArray is returned.
-If an API returns a defensive copy, the trusted caller owns that copy and
-must not mutate it before consuming; receiver must re-verify or keep private
-staging custody at a stronger/adversarial boundary. A readonly TypeScript
-type cannot make bytes immutable. Account for input, staging, digest
-working buffers and output memory together.
+Keep staging private until settlement. Prefer one owned copy per
+payload and sequential digest calls. On success transfer ownership of
+verified copies; retain no internal alias or extra full-bundle copy.
+On failure expose no partial bundle. The trusted caller must not
+mutate those bytes before consuming; stronger adversarial custody
+requires re-verification or a separately qualified profile. Readonly
+types cannot make bytes immutable. The 16 MiB logical limit is not an
+RSS or concurrent request limit; the owner bounds concurrency and
+qualification measures actual input, staging and digest memory.
 Reject unsupported envelope version/digest algorithm, invalid schema
 reference shapes and over-budget work before allocating large output.
 Product schema support is checked by the import owner, not by a global
@@ -209,11 +227,12 @@ A descriptor alone is not evidence that a payload was verified. Use a maintained
 (e.g. a supported Web Crypto profile) rather than a new crypto engine;
 digest evaluation may be async, but no stream, filesystem, database,
 compression, network or implicit migration is introduced. Manifest trust
-is separate from payload integrity: the receiver compares authenticated
-manifest/owner scope against its authorized import intent. Do not infer
-source authenticity from a self-supplied manifest and its own checksums. The receiver
-checks fresh authorization, target mapping and deletion/retention semantics
-before its own transaction. Unknown commit must reconcile original import
+is separate from payload integrity: an authenticated transfer binds
+the expected source/manifest to authorized intent; a user-upload import
+can treat the whole bundle as untrusted under its own import policy.
+Neither infers authenticity from self-supplied checksums. The receiver
+checks fresh authorization, target mapping and deletion/retention
+semantics at its actual transaction. Unknown commit must reconcile original import
 identity. Do not call a verified-bundle result "import succeeded".
 If streaming is necessary, define a separate stage/verify/commit ownership
 contract with cancellation, bounded bytes, cleanup debt and immutable
@@ -229,11 +248,14 @@ envelope. They keep their own mappings and authoritative import use cases.
 Reject altered payload bytes, duplicate IDs, unsupported envelope or
 algorithm, invalid schema reference, truncated and excess bytes,
 extra/missing payload, oversized manifests,
-mutation after verification and wrong digest. Receiver-specific tests
-must reject cross-tenant import, revoked grant and resurrection after
-deletion, and reconcile lost commit acknowledgement; B1 alone cannot prove
-these domain invariants. Qualify roundtrip, independent consumer, exact
-installed artifact and memory limits. A separate native streaming profile
+wrong digest and input mutation during asynchronous digest. Include empty
+bytes, sliced views, reordered descriptors, shared/detached input and
+exact/one-over limits. Returned bytes must not alias original input;
+mutation of a returned owned copy invalidates its evidence.
+Receiver-specific cross-tenant, revoked grant, erased-data resurrection
+and lost-ACK tests belong to actual product adoption, not a fabricated
+database inside B1 fixtures. Qualify roundtrip, independent consumer,
+exact installed artifact and memory envelope. A separate native streaming profile
 needs real cleanup/abort/path escape cases.
 
 **Stop rule:** if existing standard package/manifest formats and owner
@@ -296,8 +318,11 @@ Do not use tenant identifiers as proof of eligibility or put raw sensitive
 target IDs into logs/metrics. Security revocation is evaluated at owner and
 receiver regardless of selected cohort.
 
-Proposed operation: selectRollout(policy, target) returns a Promise when
-the selected hash/provider is asynchronous. Result includes selected
+Proposed C1 operation: selectRollout(policy, target) is async for the
+selected digest API. Do not build a provider abstraction and custom hash
+together: if OpenFeature satisfies C0's investigation, no C1 package.
+One fixed algorithm version, no algorithm registry/callback or persistent
+assignment store. Validate, capture, hash, then select. Result includes selected
 candidate or hold/refusal, policy revision and algorithm revision for
 valid decisions, and bounded reason. No selected result on invalid input.
 The caller owns a configured fallback (if needed); hold is not a library
@@ -313,11 +338,11 @@ Candidate v1 illustrative vectors (standard SHA-256; independently
 recompute from the framed bytes in qualification, not from the production
 bucketing function):
 
-| Scope / namespace / key | Bucket |
-| --- | ---: |
-| project-fixture / preview / target-1 | 7263 |
-| project-fixture / preview / target-2 | 1044 |
-| project-fixture / preview / target-3 | 7056 |
+| Scope / namespace / key | First eight digest bytes (hex) | Bucket |
+| --- | --- | ---: |
+| project-fixture / preview / target-1 | b9f3058ba3a769d3 | 7263 |
+| project-fixture / preview / target-2 | 1abb6b8070f3b8db | 1044 |
+| project-fixture / preview / target-3 | b4a6c7dad2abb318 | 7056 |
 
 For ordinal candidates baseline (5000) and candidate (5000), target-1
 selects candidate when eligible, target-2 baseline. Removing candidate
@@ -330,12 +355,12 @@ keeps unsupported old clients out. Fixture two: separate product selects
 review strategy for a cohort. Fixed external vectors, weights 0/10,000,
 bucket boundaries 0/9999 and exact thresholds, same target/policy
 re-evaluation, candidate reorder, invalid weights,
-unknown candidate, stale policy, unavailable provider, changed policy and
-intentional reassignment. Verify owner-held previous assignment behavior
-only if explicitly promised. A revoked target cannot perform effect even
-if selection is unchanged. Wrong cohort or failed evaluation cannot grant
-deployment permission. Test useful LMU activation separately at actual
-Host only if that selected product claims it; C qualification never claims it.
+unknown/duplicate eligibility IDs, empty eligibility, digest failure,
+changed policy and intentional reassignment. Mutating inputs during
+digest must not mix policy revisions. An opaque revision does not prove
+freshness: stale policy, previous assignment persistence, revocation
+and failed evaluation are owner-level tests. Do not add a freshness
+store to pass them. Actual LMU activation remains separate.
 
 **Stop rule:** if maintained provider and owner policy already supply exact
 selection/receipt semantics, no C package.
@@ -361,9 +386,13 @@ issuance, validation and delegated authorization.
 
 ### Conditional D1 profile
 
-One selected workload JWT verification profile, no token issuance/exchange,
-remote discovery or refresh service in initial scope. Use maintained JOSE
-library through an owned adapter. Owner supplies trusted issuer, exact
+One compact signed JWS/JWT workload profile using maintained JOSE
+and issuer-bound public verification keys. No issuer, exchange, unsigned
+tokens, JWE, shared-secret algorithms, remote discovery or refresh
+service. Select one asymmetric algorithm and exact purpose/claim
+semantics from the actual issuer; no invented claims. If proof-of-possession
+or stronger delegation is needed, D1 does not satisfy that profile.
+Do not migrate Identity's human-authentication path. Owner supplies trusted issuer, exact
 intended audience semantics (including multi-audience policy), permitted
 algorithms, required token purpose/type, subject mapping and issuer-bound key
 source. The receiver supplies trusted verification time; never accept a
@@ -377,8 +406,13 @@ claims, including iat when age is enforced. Treat all header
 and claim inputs as untrusted; never fetch a URL from token header or
 untrusted claims. Never select an issuer, accepted algorithm or key source from attacker
 input. An untrusted kid may only identify one allowed key in the already
-trusted issuer-bound keyset; ambiguous/unknown IDs refuse. Exact claim
-mapping and required claims depend on the chosen issuer profile; reject human-session tokens at workload boundary (separate
+trusted issuer-bound keyset; ambiguous/unknown IDs refuse. D1 trust inputs are trusted receiver
+configuration, not request-controlled JSON: exact issuer, expected
+audience and purpose, one allowed algorithm, accepted keyset revision/
+validity horizon and bounded time policy. The receiver selects this
+profile before verifying a token. No token-selected profile or generic
+multi-issuer router. Exact claim mapping and required claims depend
+on the chosen issuer profile; reject human-session tokens at workload boundary (separate
 audience/type and appropriate mutually exclusive validation rules). Do not
 invent a universal actor/delegation claim. If subject and actor differ,
 select an explicit supported protocol and validate its provenance; absence
@@ -394,7 +428,11 @@ key import is a measured useful seam. Invalid deployment configuration
 fails startup or yields unavailable, never an allow decision. Preserve
 the JOSE library's verified parsing semantics; qualify duplicate JSON
 members, ambiguous key IDs and token format limits at the selected issuer/
-receiver boundary rather than writing a second JWT parser.
+receiver boundary rather than writing a second JWT parser. Fix the
+selected SDK's interpretation of duplicate fields with explicit
+vectors; if it cannot meet the chosen profile's ambiguity policy,
+reuse a suitable maintained decoder or reject the profile. Do not
+validate one parse and trust claims from a different parse.
 Token crypto, trust/key source and time are explicit; key cache only if
 actual owner provides lifecycle and freshness.
 Static trusted key set is sufficient for initial bounded verifier; bind

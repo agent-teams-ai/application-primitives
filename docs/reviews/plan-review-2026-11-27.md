@@ -101,3 +101,39 @@ These were author consistency checks and design corrections, not
 independent review or implementation tests. Repeat local link and format
 read-back on the final head; later implementation must use real installed
 packages and the existing required gates.
+
+## Pass 6 — execution priority, ownership and simplification
+
+Reviewed ba14115 against the actual Orchestrator RunPlan ADR, Runtime
+generation model, Platform installation-control document and Identity's
+Keycloak authentication adapter. Those sources already own version/
+authority semantics and JWT profile-specific mapping. Added concrete
+reuse/defer decisions, without claiming that any common package has
+already been proven. Corrected the ambiguous serial phase train:
+bootstrap with first actual source, independent later package slices,
+no forced order B/C/D, no product waiting for all four packages.
+
+Simplified A's tuple comparison; corrected its fixture to distinguish
+compared refs from the owner plan identity. B now specifies the minimal
+typed envelope, bounded byte ownership transfer and exact verification
+tests rather than a staging lifecycle or import service. C's custom
+selector is only an alternative to the standard provider, not both.
+D selects one trusted asymmetric issuer profile and rejects speculative
+token/router abstractions. Product authority tests remain at the owner;
+a pure package need not implement a toy product to prove a technical
+contract. Kept existing estimates as conditional ranges.
+
+## Pass 7 — checked design vectors and scope consistency
+
+Recomputed all three conditional C1 hash vectors with Python hashlib
+and Node crypto, using separate framing implementations (four-byte
+big-endian UTF-8 lengths and unsigned 64-bit bucket arithmetic).
+Both returned 7263, 1044 and 7056 and matching full SHA-256 values.
+Added first-eight-byte digest witnesses to the contract table. This
+checks the proposed algorithm's arithmetic only, not a package
+implementation, distribution quality or actual provider compatibility.
+
+The previous PR had no submitted independent review, inline threads
+or check runs at this inspection. No runtime source or new CI gate is
+included in this correction. Final read-back and structural validation
+are separate from later independent implementation qualification.

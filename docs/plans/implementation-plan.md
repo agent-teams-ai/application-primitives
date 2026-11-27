@@ -58,6 +58,27 @@ Evidence to refresh before each dependent phase:
   issuer/account boundaries and actual module/tooling example; no human-account
   or token-ledger ownership moves here.
 
+### Concrete reuse decisions before writing code
+
+The current source review does not prove that four packages are needed.
+The journeys below are proposed independent fixtures, not existing
+adoptions or a requirement to wait for two completed products.
+
+| Candidate | First useful shared operation | Existing owner / simpler starting point |
+| --- | --- | --- |
+| A | Compare retained Run behavior and requested/observed Runtime binding evidence, including an unavailable observation | Orchestrator RunPlanVersion and RunPolicySnapshot stay local; [Runtime generation model](https://github.com/agent-teams-ai/agent-runtime/blob/e7fa39a169277089fc10dbe6f679d49f537c9539/docs/architecture/execution-generation-model.md) owns epochs, continuity and fences. Compare typed refs and a small Map first; no package if ordinary equality suffices |
+| B | Verify two different product export envelopes against actual bytes | Product schema and import stay local; EF owns executable artifacts. Compare existing formats before choosing an envelope with the sync/transfer owner |
+| C | Repeat scoped assignment and hold an ineligible selected candidate | Platform controls desired/observed state and rollout. Native config or existing OpenFeature provider first; no custom selector unless a real gap remains |
+| D | Verify one agreed technical credential profile at independent receivers and reject human-session substitution | [Identity Keycloak adapter](https://github.com/agent-teams-ai/identity/blob/dc70e20e553d4a604bdf43ca7a90972504f2f91a/packages/identity/src/features/account/adapters/inbound/keycloak-authentication.ts) already uses JOSE, bounded bearer input, explicit issuer/audience/algorithm/claims, trusted time and owner-specific mapping. Reuse the pattern or existing adapter where semantics agree; no copying AccountId, admitted clients or human proof |
+
+For each investigation record three results in the existing decision packet:
+the common useful operation and independent examples; the simpler existing
+mechanism and its precise gap; and reuse, implement, or defer disposition.
+Do not create a wrapper that merely renames an SDK call. Independent
+disposable fixtures can qualify the claimed shared mechanism before products
+are ready. Do not create a permanent investigation harness or require
+finished product integration to decide the library contract.
+
 ## 3. Decision docket
 
 U = confidence in fitness, N = achievable reliability within that stated scope,
@@ -191,23 +212,41 @@ proposed semantic definitions. Examples are not an independent API authority.
 
 | Phase | Work and output | Exit / dependency |
 | --- | --- | --- |
-| P0a | Refresh exact sources; compare owner implementations; choose D1 first slice and expected two independent fixtures | Shared mechanism proved necessary or explicit no-package disposition |
-| P0b | Bootstrap real first package following BOOTSTRAP; accept precise local FMS/CMS/tooling scope | Exact installed tooling, real graph, full gates, valid and invalid controls; central admission separately verified |
-| P1 | A reference-set validator/comparator, immutable snapshots and explicit incomplete evidence; no hashing unless needed | Independent expectations and packed consumer; A no optional runtime dependencies |
-| P2 | Qualify two independently wired A consumers, actual CMS composition where applicable; source/TEST use | Node and browser claims separately; no source aliases, same installed artifact where promised; owner-local tests remain |
-| P3 | Select B or C only when actual product seam and coordination are ready | D2/D3 decision, real donor inventory, distinct packed consumer and rejection suite |
-| P4 | Select D only after trust profile/issuer and two compatible receiver seams are named | Real verification, substitution/rotation/refusal and no raw-token diagnostics |
-| P5 | Release/adopt selected packages individually, or continue exact TEST integration without public release | Public exports, compatibility, exact artifacts, protected release and consumer-owned adoption |
+| P0a | Investigate A first; choose A or another justified candidate | Reuse / bounded package / defer decision with two independent examples |
+| P0b | Bootstrap with the first actual useful source, following BOOTSTRAP | Actual local FMS/CMS scope, exact tooling, real graph and gates; central admission separately verified |
+| P1 | Implement only the selected bounded feature and API | Independent positive and refusing cases; no optional runtime coupling |
+| P2 | Pack and qualify that package in independent TEST consumers | Exact installed artifact, declared runtime, no source aliases; applicable real CMS seams only |
+| P3 | Repeat P1/P2 for each independently selected B/C/D | Each package's own decision and evidence; no A dependency |
+| P4 | Release/adopt selected packages individually or continue exact TEST integration | Exact public artifact, compatibility, protected delivery and consumer-owned adoption |
 
-P1 and P2 are one useful vertical slice; phase labels do not justify empty
-PRs or packages. If A is eliminated, select the next independently justified
-B/C/D seam before materializing P0b; do not invent A just to fill the workspace.
-P0b and packed qualification then apply to that actual first package.
-P0a design and existing Engineering Foundation/eval work can run independently. Do not block a product's unrelated work on B/C/D or
-stronger live, offline or native profiles. When a candidate is eliminated,
-retain a short reason and actual owner reuse route. One coherent Draft PR
-per delivery slice, push checkpoints promptly and do not overwrite another
-agent's active branch.
+The first useful implementation is P0b + P1 + P2 in one coherent PR, with
+reviewable checkpoints. Do not require a green empty FMS graph before source
+exists. Later packages reuse the admitted root, toolchain and gate instead
+of re-bootstrapping. P3 is not a serial queue: C can precede B if justified;
+D waits for its own trust contract, not for B/C. Investigations can proceed
+in parallel; coordinate shared root and lockfile changes through one
+integration owner and revalidate the combined head. Product adoption of A
+never waits for B/C/D. If A is eliminated, do not invent it to fill the
+workspace. An unselected stronger profile is not a gate for other work.
+
+### First implementation handoff
+
+Once implementation is assigned, the immediate task is A investigation,
+not four packages. Read RunPlan and Runtime binding owners, independently
+write the expected comparison outcomes and compare a simple typed-ref
+solution against the proposed operation. If a shared useful mechanism
+remains, resolve D1, record local adoption and materialize that feature
+with the workspace. Otherwise keep the owner code and record no-package
+or deferred disposition. Do not implement fingerprints, B, C or D under
+the A assignment. Other package investigations require their own scope.
+
+The selected slice is done only when its README example is exercised
+against actual installed public bytes, its positive and negative contract
+cases pass and the real applicable full gate is observed. Public npm
+publication and central production adoption are separate from exact TEST
+qualification. Preserve the current central admission and tooling routes;
+never weaken checks to hide a mismatch. Use one coherent Draft PR per
+slice, push checkpoints promptly and do not overwrite active branches.
 
 ## 6. Estimates for conditional selected slices
 
@@ -245,9 +284,8 @@ candidate API. No new governance schema is required for the packet.
 | Installed-candidate qualification | Clean built tarball(s), exact SHA/digest, two independently wired TEST consumers for the shared claim | Correct artifacts/native runtime, optional deps absent, negative contract case and applicable bad binding rejected |
 | Final review and delivery | Exact head evidence, supported profile, limitations, migration note, release decision | No unresolved material findings, all applicable checks pass; postmerge verified separately |
 
-Use the existing independent review route for implementation. Three focused
-self-review passes for the plan (ownership/dependency, adversarial semantics,
-delivery/tooling) are recorded separately in the
+Use the existing independent review route for implementation. The plan's
+focused author self-reviews and actual limited evidence are recorded in the
 [review record](../reviews/plan-review-2026-11-27.md). This planning review
 is not independent review, production or native execution evidence. Do not
 wait for a future optional package when the selected slice already has a

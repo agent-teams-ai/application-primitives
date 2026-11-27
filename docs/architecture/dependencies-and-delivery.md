@@ -209,6 +209,31 @@ negative deep-import/cycle controls. Never share domain types or mutable
 state by crossing into another feature's internals. A change to a package's
 source repository must not force its consumers to change import names.
 
+### Practical growth and test ownership
+
+Use the existing root build/quality route and public Foundation/FMS
+mechanisms. For each new package, add only its actual manifest/catalog
+edges, feature ownership, compiler/test roots and independent fixture.
+One reviewable root integration change is enough; no per-package copy of
+CI, no global registry of package lifecycles, no new affected-build engine.
+Use package-level version changes without forcing unrelated releases.
+
+Keep mechanical contract cases and installed usage in the library;
+authorization, business commit, durable recovery and real rollout
+activation stay with the product. A library fixture may demonstrate
+the caller boundary with a small independent owner adapter, not a
+second implementation of a product service. A failed product authority
+case is not solved by widening the library. Native platform and
+security claims need real relevant integration; do not demand a full
+Orchestrator/Platform deployment for every pure library PR.
+
+Shared engineering infrastructure is not shared runtime code. Do not
+create a fifth package for B/C hashing, A/C ordering, common result
+types, clocks, IDs or validation wrappers. The same standard algorithm
+or tiny language operation can be used directly in independently owned
+features. Extract only a genuinely repeated nontrivial contract, with
+its existing owner and independent dependency evidence.
+
 ## 5. Checks and release
 
 Use [BOOTSTRAP](../../BOOTSTRAP.md) for actual toolchain and adoption. Reject
