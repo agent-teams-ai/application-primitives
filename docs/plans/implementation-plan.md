@@ -131,7 +131,64 @@ Do not silently widen a JWT verification claim or add multiple trust modes.
 Choose only after D4 actual issuer/receiver proof and review. No issuer,
 credentials store, authorization engine or replacement for Identity.
 
-## 4. Delivery train
+## 4. Execution slices and strict scope
+
+Every package is a complete, independently useful technical capability,
+not a stage in a single platform implementation. The following work
+breakdown is the implementation checklist for the selected profile only.
+A0/B0/C0/D0 below are package investigation steps, distinct from the D0–D4
+architecture decision docket above. Stop after investigation if reuse
+eliminates the proposed package.
+
+| Slice | Deliverable | Excluded from this slice |
+| --- | --- | --- |
+| A0 | Compare actual RunPlan and Runtime binding reference sets; hand-write independent before/after outcomes | Global model, new registry, dependency migration |
+| A1a | Exact comparison spec, closed key/observation types and bounded input admission | Persisting, ordering revisions, hashing |
+| A1b | Synchronous comparison and change evidence; one public feature | Diffing prompts/config contents, compatibility engine |
+| A1c | Ordinary packed consumer plus two different owner journeys; applicable real GM composition evidence | LMU update or provider replay |
+| B0 | Compare existing project and review export formats; agree with offline/transfer owner | CRDT, sync protocol, archive system |
+| B1a | Bounded manifest and logical ID validation, SHA-256 through maintained API | File paths, network, signer, schema migration |
+| B1b | Create and verify bundle over owned byte copies, all-or-nothing verification | Actual import transaction, staging service |
+| B1c | Two independent envelope fixtures; tamper/limit/mutation controls | Distributed restore, large-file streams |
+| C0 | Test existing OpenFeature provider or owner-native configuration against two real selection needs | Building a flag server |
+| C1a | If missing: pure policy/eligibility input validation and stable assignment algorithm | Store, mutable global context, live deployment |
+| C1b | Typed selection/hold/refusal; exact independent vectors and two owner fixtures | Sticky migration, A/B experiment analytics |
+| D0 | Name actual issuer, audience, token kind, allowed algorithms, key lifecycle and two compatible receivers | Speculative federation, human login, new IAM |
+| D1a | One trusted policy/keyset profile and maintained JOSE adapter; bound input | Custom cryptography, issuer/key fetching |
+| D1b | Verified identity evidence or refusal/unavailable; no raw token diagnostics | Product authorization, grants, token ledger |
+| D1c | Real signed controls, rotation and two receiver fixtures with independent policy checks | Token exchange, SPIFFE, immediate revocation |
+
+The scope of A1a–c, B1a–c, C1a–b and D1a–c is already included in the
+package estimates; do not sum these rows as additional work. Do not split
+a single capability into unrelated releases just to meet a task checklist.
+Each selected package PR includes its actual positive and negative tests,
+public usage example and exact packed artifact qualification. No dependency
+on another candidate package is needed to finish it.
+
+### Scope escalation and minimality
+
+Use the smallest of these levels that satisfies the accepted guarantee:
+(1) existing standard/owner function; (2) one pure technical feature;
+(3) narrow adapter for a real different environment; (4) separate qualified
+package only for distinct dependencies, contract or lifecycle.
+Do not add an interface for a single pure helper, a generic provider base
+class, a framework-level Result, another configuration schema/registry,
+or a reusable hook just because a second use might appear later.
+
+A package's scope changes only if a concrete consumer needs a stronger
+behavior that the existing profile cannot express. Record the missing
+guarantee, rejected simpler approach, new dependency and incremental
+production/test cost, and update the owning decision before adding it.
+File or LOC thresholds are review signals, not automatic split rules.
+Keep an optional follow-up outside the current PR; an unselected stronger
+profile must not delay an independent useful slice.
+
+For caller-facing API design, package installation, and composition examples
+use the [consumer usage and authoring guide](../architecture/consumer-usage.md).
+The [package contracts](../architecture/package-contracts.md) remain the sole
+proposed semantic definitions. Examples are not an independent API authority.
+
+## 5. Delivery train
 
 | Phase | Work and output | Exit / dependency |
 | --- | --- | --- |
@@ -146,14 +203,14 @@ credentials store, authorization engine or replacement for Identity.
 P1 and P2 are one useful vertical slice; phase labels do not justify empty
 PRs or packages. If A is eliminated, select the next independently justified
 B/C/D seam before materializing P0b; do not invent A just to fill the workspace.
-P0b and packed qualification then apply to that actual first package. P0a design and existing Engineering Foundation/eval work can
-run independently. Do not block a product's unrelated work on B/C/D or
+P0b and packed qualification then apply to that actual first package.
+P0a design and existing Engineering Foundation/eval work can run independently. Do not block a product's unrelated work on B/C/D or
 stronger live, offline or native profiles. When a candidate is eliminated,
 retain a short reason and actual owner reuse route. One coherent Draft PR
 per delivery slice, push checkpoints promptly and do not overwrite another
 agent's active branch.
 
-## 5. Estimates for conditional selected slices
+## 6. Estimates for conditional selected slices
 
 | Work | P LOC | T LOC | Docs/config LOC | Days | U/N/C |
 | --- | ---: | ---: | ---: | ---: | --- |
@@ -171,7 +228,7 @@ reliability. Reuse can eliminate B/C/D or even A. Actual integrations,
 additional native targets and security profiles are separately estimated.
 Existing released Foundation/GM implementation is not included.
 
-## 6. Implementation handoff and checkpoints
+## 7. Implementation handoff and checkpoints
 
 Before dependent implementation, put a short decision packet in the owning
 plan or ADR: exact consumer sources and owner, one real behavior, supported
@@ -183,10 +240,10 @@ candidate API. No new governance schema is required for the packet.
 
 | Checkpoint | Implementer output | Reviewer checks |
 | --- | --- | --- |
-| A0 or first selected discriminator | Two independently specified use cases; existing code/library inventory; actual common operation or no-package result | Same semantics rather than similar field names; no duplicate GM/owner authority |
+| A0 or first selected investigation | Two independently specified use cases; existing code/library inventory; actual common operation or no-package result | Same semantics rather than similar field names; no duplicate GM/owner authority |
 | P0b source bootstrap | Actual recipe, reviewed plan and receipts, exact manifest/lock, one FMS profile, real Stack projects and actual native gates | No empty features, drifted content pins, unowned sources, duplicate compiler/checker or fake admission |
 | Core implementation | Small named operations, explicit rejection, bounded inputs, private implementation, curated declaration surface | Independent expected outputs, negative controls, no hidden deps or leaks |
-| Installed-candidate qualification | Clean built tarball(s), exact SHA/digest, two real independently wired TEST consumers | Correct artifacts and native runtime, optional deps absent from ordinary consumer, bad binding/contract rejected |
+| Installed-candidate qualification | Clean built tarball(s), exact SHA/digest, two independently wired TEST consumers for the shared claim | Correct artifacts/native runtime, optional deps absent, negative contract case and applicable bad binding rejected |
 | Final review and delivery | Exact head evidence, supported profile, limitations, migration note, release decision | No unresolved material findings, all applicable checks pass; postmerge verified separately |
 
 Use the existing independent review route for implementation. Three focused
@@ -197,7 +254,7 @@ is not independent review, production or native execution evidence. Do not
 wait for a future optional package when the selected slice already has a
 complete path.
 
-## 7. Definition of done and review
+## 8. Definition of done and review
 
 For each selected package: accepted bounded semantics; no duplicate owner;
 strict actual FMS/CMS scope; clean public declaration graph; exact package

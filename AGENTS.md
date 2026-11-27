@@ -2,7 +2,8 @@
 
 Read the [implementation plan](docs/plans/implementation-plan.md),
 [package contracts](docs/architecture/package-contracts.md),
-[dependency and delivery architecture](docs/architecture/dependencies-and-delivery.md)
+[dependency and delivery architecture](docs/architecture/dependencies-and-delivery.md),
+[consumer usage and authoring guide](docs/architecture/consumer-usage.md)
 and [bootstrap plan](BOOTSTRAP.md) before planning, implementing or reviewing
 changes. These are proposals until the relevant decisions and profiles are
 accepted. Work only on the assigned slice; a future candidate is not a task.

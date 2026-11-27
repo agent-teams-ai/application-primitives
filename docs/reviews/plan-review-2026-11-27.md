@@ -57,3 +57,23 @@ Remaining decisions: exact first consumer seams, package API and limits,
 current supported tooling cohort and admission, and optional B/C/D
 profiles. The first implementation must resolve its own packet and
 independently review actual code; unrelated future profiles are not gates.
+
+## Pass 4 — implementation ergonomics and scope (follow-up)
+
+Reviewed the earlier f3ee04e plan against the owner's request for a
+multi-library execution plan. Added a per-package work breakdown with
+excluded scope, minimal public API and [consumer usage](../architecture/consumer-usage.md).
+The examples use the same ordinary package imports before and after
+publication, with real consumer-owned GM composition only when needed.
+
+Corrections: one trusted A spec and explicit known absence/unknown semantics;
+B copies the manifest and bytes before async verification, uses two bundle
+operations instead of separate manifest/staging lifecycle; C specifies
+framing, integer range and hold semantics only for the conditional custom
+profile; D distinguishes refusal from unavailable trust evidence and
+retains owner authorization. Three illustrative C buckets were calculated
+with Python's standard hashlib using two equivalent byte-length encodings.
+This is a design arithmetic check, not production or independent E2E evidence.
+The previously proposed four independent packages still have no required
+cross-package edges. The central admission #447 and Stack #474 were
+rechecked and remain open; no change to tooling pins or repository policy.

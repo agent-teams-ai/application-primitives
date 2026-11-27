@@ -105,15 +105,16 @@ resource. A resource-owning implementation registers actual release under
 the applicable owner/public GM Resources or native Effect scope. No artificial
 resource scope for a pure library.
 
-A's ordinary comparator should remain synchronously callable as a fixed
-public library dependency. An application that selects different revision
-evidence providers can wrap the fixed library inside its existing feature's
-composition. In independent TEST Hosts, qualify two real selection/binding
-journeys (Run plan evidence and Runtime binding evidence) through the adopted
-GM graph without modifying A into a module manager. Test a missing/wrong
-binding and alternative implementation at the actual seam; use the public
-GM conformance tools rather than duplicate graph validation. Don't inject
-GM or EF into pure package dependencies simply to make the example work.
+A's ordinary comparator remains synchronously callable as a fixed public
+library dependency. An application that selects different revision evidence
+providers may wrap that dependency inside its existing composition.
+Qualify two independently specified owner journeys for the shared claim;
+neither has to add GM just to call a fixed comparator. At each genuinely
+selectable seam, use the adopted GM graph and test the actual alternative
+and wrong/missing binding; if no such seam exists, explain that fact and
+retain the actual applicable CMS scope. Do not invent a module manager or
+a second checker. The [consumer guide](consumer-usage.md) demonstrates
+the distinction between a normal import and a real composition boundary.
 
 No new GM adapter package unless actual multiple consumers require the same
 typed contract and the exact optional dependency can be kept out of the
@@ -164,6 +165,30 @@ Do not write a package manager, custom registry, or global source resolver.
 Foundation local-mode remains specifically its published development tooling;
 do not turn off its registry/dev-only assertion for this workflow.
 
+### One shared engineering workspace, no shared runtime umbrella
+
+Use root-owned exact dependency catalog, compiler presets, FMS/Foundation
+policy and native quality entry points. A new package contributes its real
+source/test roots, manifest, compiler coverage, feature profile facts and
+qualification cases to that existing route. Do not clone root CI or
+compiler configuration into each package; avoid per-package build wrappers
+that recursively invoke the root. Filtered commands are developer feedback,
+not replacements for complete required gates. Maintain a simple package
+dependency inventory with existing Foundation checks; no new graph manager.
+
+Default root exports no runtime API. A package has one small documented
+public root; add subpaths only for a distinct consumer surface. If optional
+code needs a dependency that would enter the ordinary package's dependency
+closure, split the adapter when justified. A separate package is not
+required for a private helper, type or one SDK call. Do not add a package
+solely to reuse a handful of identical lines.
+
+Future dependencies between packages follow one directional public edge,
+reviewed with exact SemVer/compatibility, independent pack/install and
+negative deep-import/cycle controls. Never share domain types or mutable
+state by crossing into another feature's internals. A change to a package's
+source repository must not force its consumers to change import names.
+
 ## 5. Checks and release
 
 Use [BOOTSTRAP](../../BOOTSTRAP.md) for actual toolchain and adoption. Reject
@@ -192,7 +217,7 @@ published as-is simply because packing succeeded.
 
 | Subject | Initial native evidence if selected | Do not claim |
 | --- | --- | --- |
-| A | Node 24/26 where supported; real browser if portable browser profile selected; one plain and two independently wired owner fixtures, actual CMS alternate/wrong binding | Cross-runtime identical LLM output, current grants, semantic compatibility |
+| A | Node 24/26 where supported; real browser if selected; two independently wired owner fixtures including plain use, actual CMS alternate/wrong binding at real seams | Cross-runtime identical LLM output, current grants, semantic compatibility |
 | B | Two mechanical owner envelopes; actual digest implementation in each claimed runtime, mutable input and memory-limit controls | Cross-tenant import, sync, filesystem/archive safety, durable import without owner transaction |
 | C | Two real selection seams, independent boundary/golden vectors, exact standard provider or selected algorithm | Sticky reassignment across changed policy, permission or live activation |
 | D | Actual cryptographic adapter, selected issuer/key profile, receiver integration, expiry/rotation/substitution controls and safe diagnostics | Replay prevention, immediate revocation, SPIFFE or federation without separate native evidence |
