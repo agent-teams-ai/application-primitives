@@ -1,7 +1,22 @@
 # Application Primitives
 
-Independent reusable application-level libraries for the Agent Teams ecosystem.
+Independent, selectively adopted technical libraries for the Agent Teams ecosystem.
 
-Status: repository initialized for architecture planning. No implemented or published package, production adoption, or qualification is claimed.
+**Status:** architecture planning. No runtime package, API, release, repository
+admission or production qualification is claimed yet.
 
-Follow the organization [Engineering Quality Standard](https://github.com/agent-teams-ai/.github/blob/main/docs/engineering-quality-standard.md) and [repository admission](https://github.com/agent-teams-ai/.github/blob/main/docs/repository-admission.md). The first reviewed implementation must establish the applicable foundation and real package boundaries.
+The goal is to share useful technical mechanisms once, without a universal
+runtime, a common business domain or mandatory dependencies for every product.
+
+## Start here
+
+- [Implementation and sequencing plan](docs/plans/implementation-plan.md)
+- [Package contracts and qualification scenarios](docs/architecture/package-contracts.md)
+- [Dependency, composition and delivery architecture](docs/architecture/dependencies-and-delivery.md)
+- [Repository bootstrap](BOOTSTRAP.md)
+- [Agent instructions](AGENTS.md)
+
+The proposed first package is Behavior Revisions, conditional on useful shared
+semantics. Portable Data, Rollout Selection and Workload Identity are
+independent candidates, not placeholders or an approved implementation backlog.
+Offline-first synchronization and Task Verification remain separate workstreams.

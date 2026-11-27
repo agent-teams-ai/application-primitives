@@ -1,0 +1,328 @@
+# Proposed package contracts and qualification
+
+Status: design candidates, not accepted public APIs. Names and examples
+describe the first useful scope; no code or production guarantees exist.
+Review the [decision docket and estimates](../plans/implementation-plan.md)
+before selecting a profile, and use [dependency architecture](dependencies-and-delivery.md).
+Each package has an explicit stop rule. Unrelated profiles remain independent.
+
+## A. Behavior Revisions — reference-set evidence
+
+### Problem and ownership
+
+Orchestrator RunPlan and policy snapshots, Runtime harness/config/tool bindings
+and reviewer strategy have owner-specific identifiers. A product needs to
+compare the *actual evidence* of two admitted behaviors, not just application
+release version. Shared code may normalize, validate and compare reference
+sets, but must never assign the domain identity, migrate a session, order
+opaque revisions, decide compatibility, freeze current grants or claim that
+the same LLM input reproduces output.
+
+### First profile (A1)
+
+Use a closed, bounded data-only reference set; no global registry or
+fingerprint in A1. Candidate semantics (to freeze with real fixtures):
+
+- Each reference key contains an explicit owning authority namespace, kind,
+  and opaque subject ID. A set has an explicit comparison scope supplied by
+  the consumer; compare only matching scopes. Owner semantic types are mapped
+  by the owner, not replaced. Requested/observed references are separate
+  sets or explicitly distinct key roles, never one value overwriting another.
+- A slot has a known exact revision string or an explicit unknown state.
+  Required keys and supported schema are defined by the consuming contract.
+  Missing required key, unknown revision and unsupported shape are distinct.
+  For A1, missing required keys reject admission; an explicitly unknown
+  required revision produces incomplete evidence, not equality.
+- Own immutable copy of bounded primitive records before comparison; caller
+  mutation after capture cannot change the admitted set. Treat revision
+  values as opaque, case-sensitive strings. Reject duplicates of the full key,
+  invalid or out-of-scope identities, extra/unknown required fields and
+  malformed values. No locale-dependent sorting, delimiter collision or
+  Unicode normalization alias.
+- Set order is not semantic order. Deterministic output uses documented
+  ordinal key comparison; meaningful ordered tool or prompt sequences are
+  represented by the owner's opaque version reference, not reordered here.
+- Compare known values only for the exact same key. Report added/removed/
+  changed/unchanged/unknown separately. If either side lacks the required
+  observation, overall completeness is incomplete; never report "same
+  behavior" because two unknown fields happen to be equal. Structural
+  comparison is not semantic compatibility or current authorization.
+- Initial fixture envelope candidate: at most 128 keys, bounded UTF-8
+  identifiers (256 bytes per coordinate), bounded revision (512 bytes),
+  128 KiB encoded input and bounded output. Validate before expensive work;
+  select exact limits from actual fixture needs and document rejection.
+  Do not promise arbitrary object admission: A1 accepts trusted typed values
+  after bounded validation; any untrusted wire decode has its own strict
+  owner adapter. No ambient clock, random value, database, I/O or async
+  factory for this pure operation.
+
+Illustrative API shape, not an API freeze:
+
+```ts
+type RevisionKey = Readonly<{
+  authority: string;
+  kind: string;
+  subject: string;
+}>;
+type RevisionObservation =
+  | Readonly<{ state: "known"; revision: string }>
+  | Readonly<{ state: "unknown"; reason: "unobserved" | "unavailable" }>;
+type RevisionEntry = Readonly<{
+  key: RevisionKey;
+  observation: RevisionObservation;
+}>;
+type RevisionSet = Readonly<{
+  schemaVersion: 1;
+  scope: string;
+  entries: readonly RevisionEntry[];
+}>;
+```
+
+Proposed operations: admitRevisionSet with owner-defined required keys/scope
+and typed invalid/incomplete outcomes; compareRevisionSets with exact scope
+validation and change evidence. Never export a "compatible" boolean. Public
+input/output and failure types are owned by the feature; private indexing and
+sorting remain private. If serialization is required later, separately choose
+a strict canonical input encoding and domain-separated digest. Reuse
+[RFC 8785 JCS](https://www.rfc-editor.org/rfc/rfc8785.html) only for suitable
+I-JSON data with known ordering, number and string semantics. Reject raw
+duplicate JSON keys before canonicalization. A public digest of protected or
+low-entropy prompts is unsafe; do not hash raw prompt, secret, personal or
+tenant-sensitive data without explicit privacy design and keyed protection
+where required. No digest of arbitrary JS objects; a fingerprint is not a grant.
+
+### Implementation order
+
+1. Inventory RunPlan and Runtime binding representations and actual comparison
+   requirements; compare existing owner logic and GM descriptors. Write
+   independently specified examples before choosing the public contract.
+2. Implement bounded admission and immutable typed values; write deterministic
+   comparison and typed errors. Use a single cohesive revision-evidence feature.
+3. Qualify pure Node and actual browser consumer for the portable claim.
+   Add independent GM fixture compositions at their real selection seams.
+   Pack and run same exact artifact where the selected environment supports it.
+4. Review limits, privacy, equality semantics and old reader behavior;
+   only then select any serialization or public version.
+
+| Case | Independent expected result |
+| --- | --- |
+| Run fixture captures plan P1, instructions I2 and strategy S3; P2 changes I2 -> I3 | Only instructions reference changed; RunPlan authority remains owner-local |
+| Runtime fixture captures requested harness H and observed binding B; observed B missing after reconnect | Incomplete, no "same" assertion or permission inferred |
+| Unordered keys reordered; same entries | No changed values, deterministic output |
+| Duplicate key, wrong scope, unsupported version, missing required key | Explicit refusal, no partial accepted set |
+| Unknown on both sides, known vs unknown | Incomplete with unknown evidence |
+| Mutate original array/entry after admission | Admitted value/result unchanged |
+| Ambiguous separators, distinct owners, Unicode and limit boundary | No identity alias; exact documented order or refusal |
+| Plain consumer without other primitives/GM installed; actual GM alternate binding fixture | Same useful comparator behavior; bad wiring fails via existing CMS gate |
+
+**Stop rule:** if owner typed references and simple local equality already
+cover both useful seams, do not manufacture a shared library. Preserve the
+owner contracts and record a no-package outcome.
+
+## B. Portable Data — bounded logical transfer envelope
+
+### Problem and ownership
+
+For selected logical export/import, share the mechanics of describing
+payloads and checking exact bytes. Product owners retain authorization,
+resource identity, schema conversion, export selection, deletion epoch,
+durable import receipts and atomic business mutation. Do not select a
+replication protocol, design synchronization, implement backup/restore or
+duplicate Extension Foundation OCI artifact admission. Coordinate the
+public format with the separate offline-first workstream first.
+
+### First profile (B1)
+
+Start with bounded in-memory byte payloads, not filesystem paths or archive
+extraction. Manifest v1 proposes an envelope format identifier, an opaque
+export identity, owner/format/schema coordinates, an explicit ordered or
+unordered convention (recommend unordered unique logical payload IDs), and
+a list of logical payload ID, format/schema reference, exact byte length and
+algorithm-tagged SHA-256. Product metadata is a versioned owner extension
+only if an actual reader needs it. No filesystem path interpretation or
+recursive resource discovery. Use existing digest/JSON validation
+implementations; no cryptographic algorithm implementation.
+
+Candidate initial limits: manifest 64 KiB, up to 64 payloads, individual
+payload at most 4 MiB, total at most 16 MiB; tune from fixtures before
+contract freeze. B1 exposes verified byte copies or bounded staging handles
+only after checking every expected payload and rejecting extra/missing,
+duplicate, length or digest mismatch. No partial import on validation error.
+Do not reread a mutable provider after verification; consumer uses the exact
+verified bytes. Account for input, staging and output memory together.
+Reject unrecognized required schema/algorithm and over-budget work before
+allocating large output. If accepting JSON text, bound and validate it
+including duplicate keys and unknown required fields. Digest integrity
+does not authenticate source or authorize import.
+
+Proposed API: createManifest over admitted exact payload bytes or owner
+verified descriptors; verifyBundle over bounded manifest and payloads
+returns typed verified result or refusal. No filesystem operation, database,
+compression, network, async stream or implicit migration in B1. The receiver
+checks fresh authorization, target mapping and deletion/retention semantics
+before its own transaction. Unknown commit must reconcile original import
+identity. Do not call a verified-bundle result "import succeeded".
+If streaming is necessary, define a separate stage/verify/commit ownership
+contract with cancellation, bounded bytes, cleanup debt and immutable
+source custody; use established archive/stream tools behind adapter. Do
+not import arbitrary archive entries into a workspace. Native path, symlink,
+traversal, decompression and quota controls belong to that later qualified profile.
+
+### First consumers and acceptance
+
+A disposable Project export fixture and independently authored review-evidence
+bundle fixture, both with distinct domain schemas and the same mechanical
+envelope. They keep their own mappings and authoritative import use cases.
+Reject altered payload bytes, duplicate IDs, unknown schema/algorithm,
+truncated and excess bytes, extra/missing payload, oversized manifests,
+mutation after verification and wrong digest. Receiver-specific tests
+must reject cross-tenant import, revoked grant and resurrection after
+deletion, and reconcile lost commit acknowledgement; B1 alone cannot prove
+these domain invariants. Qualify roundtrip, independent consumer, exact
+installed artifact and memory limits. A separate native streaming profile
+needs real cleanup/abort/path escape cases.
+
+**Stop rule:** if existing standard package/manifest formats and owner
+adapters are sufficient, do not publish a competing envelope. Do not freeze
+B until offline/transfer owner agreement; B and A have no required edge.
+
+## C. Rollout Selection — stable assignment, not rollout control
+
+### Problem and ownership
+
+Platform owns desired/accepted/observed installation state and rollback.
+Product feature owner owns eligibility, current authorization, policy
+revision and candidate versions. LMU owns qualified replacement mechanics.
+A library can only compute or obtain a reproducible assignment decision
+for an explicitly eligible target, not activate a module or enforce access.
+
+Start by qualifying an existing
+[OpenFeature evaluation context](https://openfeature.dev/specification/sections/evaluation-context/)
+and real provider against product needs. It offers a standard targeting
+interface; it does not promise a common cross-provider bucketing algorithm,
+assignment persistence, policy freshness or safe rollout. No mandatory
+feature-flag server. If that suffices, reuse its adapter directly.
+Only if both consumers need a matching missing deterministic operation
+select C1.
+
+### Conditional C1 profile
+
+Inputs: exact policy revision, stable cohort namespace and scope, opaque
+non-PII target key, finite stable candidate IDs, explicit allowed/eligible
+set and integer allocation weights. Validate missing/duplicate IDs,
+unsupported revision, sum/weight range and maximum counts before selection.
+Candidate profile: fixed stable ordinal candidate order, integer basis
+points totaling 10,000, explicit default/hold outcome from owner policy,
+bounded target keys and finite candidate count. Select and record one
+versioned bucketing algorithm after independent golden vectors; standard
+hash implementation, unambiguous encoding/framing, fixed integer conversion,
+no locale ordering or floating threshold error. Do not improvise a
+cryptographic access policy. Cohort namespace remains stable across a
+compatible rollout; reweighting or candidate ordering changes can move
+targets. Do not claim sticky assignment across policy changes: products
+persist previous assignment if they need it and explicitly govern migration.
+Do not use tenant identifiers as proof of eligibility or put raw sensitive
+target IDs into logs/metrics. Security revocation is evaluated at owner and
+receiver regardless of selected cohort.
+
+Result includes selected candidate or hold/refusal, policy revision,
+algorithm revision and bounded reason. Owner records assignment if needed;
+no store, global mutable context, controller, side-effect or new updater.
+Static ordinary selection and release can use config with no C. A product
+may map candidate to behavior reference A or evaluation result in its
+own composition; no runtime dependency on A, Task Verification or LMU.
+
+### Qualification
+
+Fixture one: installation owner expands a staged feature to a subset and
+keeps unsupported old clients out. Fixture two: separate product selects
+review strategy for a cohort. Fixed external vectors, boundary 0/10,000,
+same target/policy re-evaluation, candidate reorder, invalid weights,
+unknown candidate, stale policy, unavailable provider, changed policy and
+intentional reassignment. Verify owner-held previous assignment behavior
+only if explicitly promised. A revoked target cannot perform effect even
+if selection is unchanged. Wrong cohort or failed evaluation cannot grant
+deployment permission. Test useful LMU activation separately at actual
+Host only if that selected product claims it; C qualification never claims it.
+
+**Stop rule:** if maintained provider and owner policy already supply exact
+selection/receipt semantics, no C package.
+
+## D. Workload Identity — one verified protocol adapter
+
+### Problem and ownership
+
+Human AccountId and authentication/session control remain Identity/Keycloak
+owners. Runtime Security, Provider Access, Platform and receivers own
+technical actors, resource authorization, grants and revocation. Do not
+give an LLM a human account or create a token ledger, issuer or policy
+engine. Credential verification authenticates bounded evidence; only the
+receiver decides current permitted action.
+
+Select D only for actual matching issuer and receiver profiles. Compare
+existing JOSE adapter in Identity as code/behavior reference, not account
+semantics. Follow [JWT BCP RFC 8725](https://www.rfc-editor.org/rfc/rfc8725.html),
+and examine [RFC 8693 token exchange](https://www.rfc-editor.org/rfc/rfc8693.html)
+or [SPIFFE Workload API](https://spiffe.io/docs/latest/spiffe-specs/spiffe_workload_api/)
+only for actual supported topology. Do not conflate token exchange, credential
+issuance, validation and delegated authorization.
+
+### Conditional D1 profile
+
+One selected workload JWT verification profile, no token issuance/exchange,
+remote discovery or refresh service in initial scope. Use maintained JOSE
+library through an owned adapter. Owner supplies trusted issuer, exact
+intended audience, permitted algorithms, required token purpose/type,
+subject mapping and issuer-bound key source. Explicit time/clock skew policy,
+maximum token age/lifetime and key freshness are bounded. Treat all header
+and claim inputs as untrusted; never fetch a URL from token header or
+untrusted claims. No dynamic algorithm/key/issuer selection from attacker
+input. Exact claim mapping and required claims depend on the chosen issuer
+profile; reject human-session tokens at workload boundary (separate
+audience/type and appropriate mutually exclusive validation rules). Do not
+invent a universal actor/delegation claim. If subject and actor differ,
+select an explicit supported protocol and validate its provenance; absence
+of proof cannot be relabeled as delegated authority. No raw tokens, key
+material, PII or secret-bearing values in diagnostics or receipts.
+
+Proposed port: verifyWorkloadCredential(token, explicit trust policy,
+verification time) -> verified scoped identity evidence or typed refusal/
+unavailable. Token parser/crypto, trust/key source and time binding are
+explicit; key cache only if actual owner provides lifecycle and freshness.
+Static trusted key set is sufficient for initial bounded verifier; rotation
+is owner-controlled replacement and qualified at receiving integration.
+Never accept a stale key merely to keep service available; select exact
+supported refresh/revocation behavior with issuer owner. Distinguish valid
+credential proof from receiver authorization. If a token is replayable until
+expiry, state that; do not claim replay prevention or immediate revocation.
+Proof-of-possession, transport binding, workload federation, token exchange
+and SPIFFE require separate profiles and E2E. Keep local standalone
+execution independent of D and central Identity.
+
+### Qualification
+
+Use one real selected test issuer or standard signed fixtures for the crypto
+contract, and two independently wired actual receiver fixtures with current
+authorization checks for the selected integration. A model-only JWT stub
+does not qualify the real adapter. Test valid credential, wrong issuer,
+audience, token kind, algorithm, subject, tampered signature, expired/not-yet
+valid token, missing required claim, untrusted key ID and token with
+attacker-chosen key URL. Test key rotation under the declared trust policy,
+unavailable evidence, wrong actor/delegation and stale receiver grant.
+Assert no raw token in returned error/log/captured evidence. Bound input
+size and verification time/capacity at the actual receiver; no network
+discovery in D1. A credential cannot authorize its own grant. If only
+one issuer/receiver needs special rules or existing JOSE adapter suffices,
+retain owner-local adapter. Real native federation or revocation beyond
+D1 is not proven by static vectors.
+
+## Shared qualification rules
+
+Every positive test states independent expected output. Each material invariant
+has a deliberately rejecting control and precise evidence; do not generate
+both the implementation and its oracle from the same code. Test API/behavior,
+not only implementation mapping. Keep public data and durable formats versioned
+at real boundaries; incompatible change needs explicit error/migration note
+and actual old/new contract tests when promised. Keep independent installed
+dependency graphs and optional runtime proof separate. No shared package
+is allowed to silently become a product's authority.

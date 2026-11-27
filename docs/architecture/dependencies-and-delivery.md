@@ -1,0 +1,185 @@
+# Package boundaries, module composition and delivery
+
+Status: proposed. The [plan](../plans/implementation-plan.md) owns the phase
+order and estimates. [Package contracts](package-contracts.md) own semantics.
+
+## 1. Workspace topology
+
+Target (not a directory creation checklist):
+
+```text
+application-primitives/
+  AGENTS.md
+  BOOTSTRAP.md
+  docs/
+  architecture/                  # one FMS profile, Foundation and ADR evidence
+  package.json                   # private tooling-only root
+  pnpm-workspace.yaml
+  pnpm-lock.yaml
+  toolchain.config.json
+  foundation.config.yaml
+  packages/
+    behavior-revisions/          # first candidate; materialize only if selected
+      package.json
+      src/
+        index.ts                # curated public entry
+        features/
+          revision-evidence/    # one technical capability, no empty layers
+            contracts/         # owned external shapes where actually needed
+            application/       # validator/comparator and needed ports
+      tests/
+        features/
+          revision-evidence/
+        module/                 # actual export/install boundary checks
+    portable-data/               # conditional
+    rollout-selection/           # conditional
+    workload-identity/           # conditional
+  tests/qualification/            # independent packed test Hosts, not production
+```
+
+The exact source paths follow the real selected FMS role and current public
+recipe. A pure computation may need a smaller feature shape; a provider
+adapter may need inbound/outbound ports, adapters and composition. No empty
+layer or placeholder module. Add sub-features only for meaningful ownership,
+independent change and parent visibility; declare all parent republication and
+composition-contract edges. Never make each helper a feature or graph node.
+
+Every package owns a stable scoped name and version, ESM dist exports,
+declarations, package documentation and tests. Root is private, no runtime
+barrel or common library export. Names proposed:
+`@agent-teams/behavior-revisions`, `@agent-teams/portable-data`,
+`@agent-teams/rollout-selection`, `@agent-teams/workload-identity`.
+Names/availability/license checked before external publication; not published
+or reserved by this document. Keep independent versions and existing MVP
+breaking-change policy. A later repo split preserves import name, contract,
+history and qualification where possible. Separate sooner if credential
+trust, native build, release access or maintenance responsibilities demand it.
+
+## 2. Dependency graph (default first slices)
+
+```text
+products / disposable consumers
+  -> selected public package APIs or consumer adapters
+  -> actual consumer composition (Get Modular when adopted)
+  -> Extension Foundation / Live Module Updates only for qualified dynamic seam
+
+behavior-revisions  -> standard portable language APIs
+portable-data       -> standard portable APIs + selected digest adapter
+rollout-selection   -> standard provider or selected deterministic hash mechanism
+workload-identity   -> selected JOSE/protocol dependency in its adapter
+
+developer tooling -> Foundation / Stack / FMS / GM Conformance (dev only)
+```
+
+No required edges between the four packages. A product may map a verified
+revision reference into its rollout decision, but C takes its own narrow
+candidate identifiers; it does not import A for convenience. B's manifest
+digest is not A's behavior identity. D never consumes B/C. An eval result,
+artifact signature or behavior fingerprint never grants permission. Future
+shared dependencies need a named invariant, allowed direction, independent
+installed closure and explicit decision; no cycle, common util dumping ground
+or cross-package deep import. Reuse identical standard algorithms through
+maintained implementations, not through a universal internal hash API.
+Business DTOs, authorization, persistence and owner-specific version models
+stay with the product.
+
+## 3. Use our module architecture without overbuilding it
+
+Adopt full FMS v1.1 and exact applicable CMS in P0. The package is the
+production module; a feature owns its real technical capability, not a
+pretend DDD business aggregate. One source graph, one profile, one dependency
+policy. Public package roots re-export only owned feature contracts and
+behavior; no internal adapters, test helpers or composition types leak
+through declaration files. Private helpers use ordinary imports.
+
+For genuinely configurable or independently managed implementations, create
+consumer-owned capability contracts and typed factories. In the actual
+composition boundary use the selected public Get Modular
+`defineContract`, `declareModule`, `implement` and group/Assembly
+operations according to the exact adopted CMS (verify API before coding).
+Do not hard-code capability revisions in declarations separately from
+descriptors. Domain/application interfaces remain ordinary TS. One Host
+composition root selects exact bindings; no second fallback assembly or
+runtime service registry. Registration/discovery is inert and acquires no
+resource. A resource-owning implementation registers actual release under
+the applicable owner/public GM Resources or native Effect scope. No artificial
+resource scope for a pure library.
+
+A's ordinary comparator should remain synchronously callable as a fixed
+public library dependency. An application that selects different revision
+evidence providers can wrap the fixed library inside its existing feature's
+composition. In independent TEST Hosts, qualify two real selection/binding
+journeys (Run plan evidence and Runtime binding evidence) through the adopted
+GM graph without modifying A into a module manager. Test a missing/wrong
+binding and alternative implementation at the actual seam; use the public
+GM conformance tools rather than duplicate graph validation. Don't inject
+GM or EF into pure package dependencies simply to make the example work.
+
+No new GM adapter package unless actual multiple consumers require the same
+typed contract and the exact optional dependency can be kept out of the
+ordinary installed/runtime and declaration graph. An opt-in subpath is not
+by itself proof that npm will omit its package-level dependencies. A consumer
+adapter may live entirely in that consumer. If it needs a genuinely distinct
+dependency/lifecycle boundary, use a separate optional package. Qualify both
+plain usage and actual modular usage. For a qualified live seam, Extension
+Foundation owns artifact admission and LMU coordinates replacement; the
+product Host owns head, state, permission, actual execution and cleanup.
+No LMU runtime import from A/B/C/D in the initial profiles.
+
+## 4. Development before public npm release
+
+Keep normal public package imports; use one pnpm workspace with explicit
+workspace protocol for genuine internal edges. Maintain exact catalog,
+frozen native lock and trusted build. See [pnpm workspaces](https://pnpm.io/11.x/workspaces).
+
+| Mode | Contract |
+| --- | --- |
+| Workspace | Build selected package with its actual strict compiler, test through its real public surface |
+| Local cross-repo development | Explicit external checkout/build or a local packed artifact in a disposable consumer; no committed absolute paths, source aliases or mutable branch pins |
+| Cross-repo TEST CI | Exact producer commit, package/version, toolchain, lock, build command and artifact digest, installed into independent disposable consumer |
+| Production adoption | Existing owner-admitted exact released package, lock and integrity; any alternate source-based production route requires explicit selection and qualification |
+
+Concrete P2 procedure: select reviewed source SHA, clean frozen install in
+producer; execute real build and checks, pack only the selected public
+package with intended manifest/exports; capture artifact size/SHA-256 and
+source/build provenance. Stage exact verified transitive unpublished
+artifacts too (workspace packing converts declarations to versions; it
+does not make unpublished siblings available to a registry consumer).
+Install in two clean independent test consumers, freeze each actual lock
+for its selected artifact graph, inspect installed declarations/runtime
+resolution and version/digest evidence; run ordinary usage, composition
+where applicable and negative cases. Do not let pnpm silently fetch an older
+matching registry version. Repeat from clean inputs or retain verified bytes
+under the owner's evidence retention policy. Do not claim cross-platform
+tarball byte identity from a single build. Keep secrets out of artifact
+provenance. No candidate install script runs with privileged credentials.
+
+This uses the same shape as
+[LMU composed packed reference](https://github.com/agent-teams-ai/live-module-updates/blob/f38f2e634e7b9e28e4294f1ea8f7ead909e35ab9/tests/qualification/composed-document/README.md)
+and Identity's existing exact TEST candidate route. It does not depend on
+public npm publication. Git-SHA dependency is only an alternative after
+proving the selected manager builds/installs correct monorepo package and
+exact closure; do not assume Git URL to workspace root installs a subpackage.
+Do not write a package manager, custom registry, or global source resolver.
+Foundation local-mode remains specifically its published development tooling;
+do not turn off its registry/dev-only assertion for this workflow.
+
+## 5. Checks and release
+
+Use [BOOTSTRAP](../../BOOTSTRAP.md) for actual toolchain and adoption. Reject
+missing/wrong package exports, undeclared dependency, cycle, forbidden
+deep import, production-to-dev-only import, optional dependency leak and
+unowned source. Compile ordinary package consumer without Node/browser
+globals where claimed; compile actual independent Node and browser
+entrypoints separately. Native execution must exercise actual packed bytes.
+Use existing Foundation executable-specification catalog only for genuine
+owner contract/model evidence; static catalog checking cannot execute or
+prove semantic tests. Native scripts bind the selected real tests. No
+passing empty fixture, generated expected result from implementation or
+type cast hiding a wiring defect.
+
+Release a selected package only after exact source, package inventory,
+declaration/runtime API, native qualification, independent review and
+required protected checks. Add versioned compatibility baseline and migration
+note when applicable. Publish individually; no forced lockstep versions.
+Public API evolution and removal of donor copies are owner decisions.
