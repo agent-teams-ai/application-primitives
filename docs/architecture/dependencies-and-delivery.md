@@ -44,6 +44,26 @@ layer or placeholder module. Add sub-features only for meaningful ownership,
 independent change and parent visibility; declare all parent republication and
 composition-contract edges. Never make each helper a feature or graph node.
 
+For the first profile, a small feature-owned implementation can start
+with the following responsibility map. Names are illustrative; follow the
+selected public FMS recipe and profile, not a parallel folder standard.
+
+| Package | One feature | First files/responsibilities, only when needed |
+| --- | --- | --- |
+| A | revision-evidence | Curated public surface; spec/observation types; validation and comparison |
+| B | bundle-integrity | Public bundle/manifest types; bounded snapshot/validation; create and verify operations; selected digest adapter only if necessary |
+| C | cohort-assignment | Policy/target/outcome types; policy admission; deterministic selection; provider adapter only for a selected profile |
+| D | workload-verification | Trust/evidence types and verification use case; maintained JOSE adapter; safe failure mapping |
+
+Keep these together as one feature while they share one cohesive contract.
+Tests mirror the owning feature and package public surface; native and
+installed-consumer fixtures stay in their real qualification boundary.
+There is no obligation to create domain, ports, adapters or composition
+directories that contain no real artifact. Use a second feature when
+it owns a distinct invariant or independently changeable responsibility,
+and a second package only when an external consumption, release,
+dependency or trust boundary calls for it.
+
 Every package owns a stable scoped name and version, ESM dist exports,
 declarations, package documentation and tests. Root is private, no runtime
 barrel or common library export. Names proposed:

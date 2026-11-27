@@ -77,3 +77,27 @@ This is a design arithmetic check, not production or independent E2E evidence.
 The previously proposed four independent packages still have no required
 cross-package edges. The central admission #447 and Stack #474 were
 rechecked and remain open; no change to tooling pins or repository policy.
+
+## Pass 5 — cross-document consistency and caller failure paths
+
+Re-read the committed follow-up 9f26db4. Structural read-back found
+nine Markdown files, 1,479 lines, 35 resolved local file links, balanced
+fences and no trailing whitespace. Compared all five proposed public
+operations against usage examples; obsolete createManifest and public
+admitRevisionSet usage were absent. Four candidate stop rules remained.
+
+Tightened the remaining ambiguity: A validates disjoint spec key lists
+but cannot certify an owner revision reused for a changed definition;
+B checks the envelope and reference shape, while product schema support
+belongs to the receiver; C treats policy revision as opaque evidence
+and distinguishes weight/bucket ranges and hold from fallback; D selects
+keys only within an already trusted issuer profile and makes trusted
+time units and proof validity explicit. Added minimal outcome surfaces
+and one-feature file responsibility maps, without a new shared result
+type, provider registry, or mandatory folder template. Kept the proposed
+API sketches non-executable and pending selected-contract qualification.
+
+These were author consistency checks and design corrections, not
+independent review or implementation tests. Repeat local link and format
+read-back on the final head; later implementation must use real installed
+packages and the existing required gates.

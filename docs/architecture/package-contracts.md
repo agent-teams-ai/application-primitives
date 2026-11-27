@@ -27,8 +27,9 @@ fingerprint in A1. Candidate semantics (to freeze with real fixtures):
   and opaque subject ID. A set carries a consumer-owned comparison-contract
   identity and revision, plus comparison scope. The caller supplies one
   trusted comparison spec defining the exact required and optional key
-  universe; both sets must match its contract revision and scope. The owner
-  must issue a new revision if that definition changes. The library cannot
+  universe (disjoint lists with no duplicates); both sets must match its
+  contract revision and scope. The owner must issue a new revision if
+  that definition changes. The library cannot
   detect a caller reusing a revision for different semantics. An authority/
   tenant scope is a binding, not a grant. Owner semantic types are mapped,
   not replaced. Requested/observed references use distinct key roles or
@@ -97,8 +98,8 @@ type RevisionSet = Readonly<{
 ```
 
 Primary operation: compareRevisionSets(spec, before, after) synchronously
-validates and copies both trusted plain snapshots, then returns compared
-change/completeness evidence or a typed refusal. The spec contains contract
+validates and copies the trusted plain spec and both snapshots, then
+returns compared change/completeness evidence or a typed refusal. The spec contains contract
 id/revision, scope, requiredKeys and optionalKeys. Comparison validates both
 values against this same owner spec; no opaque snapshot handle, cache or
 registry required. Keep admitRevisionSet internal initially; publish it only
@@ -135,7 +136,7 @@ where required. No digest of arbitrary JS objects; a fingerprint is not a grant.
 | Run fixture captures plan P1, instructions I2 and strategy S3; P2 changes I2 -> I3 | Only instructions reference changed; RunPlan authority remains owner-local |
 | Runtime fixture captures requested harness H and observed binding B; after reconnect B is explicitly unknown | Incomplete, no "same" assertion or permission inferred; omitted required B is refused |
 | Unordered keys reordered; same entries | No changed values, deterministic output |
-| Duplicate key, wrong scope/contract revision, mismatched required-key definition, unsupported version, missing required key | Explicit refusal, no partial accepted set |
+| Duplicate entry/spec key, overlap of required and optional keys, wrong scope/contract revision, unsupported version, missing required key | Explicit refusal; a changed spec with a reused revision remains an owner contract violation |
 | Unknown on both sides, known vs unknown | Incomplete with unknown evidence |
 | Optional absent vs known, absent vs unknown | Added/removed only for known absence; unknown makes evidence incomplete |
 | Mutate original array/entry after comparison | Detached result remains unchanged |
@@ -191,8 +192,10 @@ must not mutate it before consuming; receiver must re-verify or keep private
 staging custody at a stronger/adversarial boundary. A readonly TypeScript
 type cannot make bytes immutable. Account for input, staging, digest
 working buffers and output memory together.
-Reject unrecognized required schema/algorithm and over-budget work before
-allocating large output. If accepting JSON text, bound and validate it
+Reject unsupported envelope version/digest algorithm, invalid schema
+reference shapes and over-budget work before allocating large output.
+Product schema support is checked by the import owner, not by a global
+schema registry in B1. If accepting JSON text, bound and validate it
 including duplicate keys and unknown required fields. Digest integrity
 does not authenticate source or authorize import.
 
@@ -223,8 +226,9 @@ traversal, decompression and quota controls belong to that later qualified profi
 A disposable Project export fixture and independently authored review-evidence
 bundle fixture, both with distinct domain schemas and the same mechanical
 envelope. They keep their own mappings and authoritative import use cases.
-Reject altered payload bytes, duplicate IDs, unknown schema/algorithm,
-truncated and excess bytes, extra/missing payload, oversized manifests,
+Reject altered payload bytes, duplicate IDs, unsupported envelope or
+algorithm, invalid schema reference, truncated and excess bytes,
+extra/missing payload, oversized manifests,
 mutation after verification and wrong digest. Receiver-specific tests
 must reject cross-tenant import, revoked grant and resurrection after
 deletion, and reconcile lost commit acknowledgement; B1 alone cannot prove
@@ -257,13 +261,15 @@ select C1.
 
 ### Conditional C1 profile
 
-Inputs: exact policy revision, stable cohort namespace and scope, opaque
-non-PII target key, finite stable candidate IDs, explicit allowed/eligible
-set and integer allocation weights. Validate missing/duplicate IDs,
-unsupported revision, sum/weight range and maximum counts before selection.
-Candidate profile: fixed stable ordinal candidate order, integer basis
-points totaling 10,000, explicit default/hold outcome from owner policy,
-bounded target keys and finite candidate count. Select and record one
+Inputs: policy schemaVersion 1, opaque policy revision, stable cohort
+namespace and scope, opaque non-PII target key, finite stable candidate
+IDs, explicit allowed/eligible set and integer allocation weights. Reject
+missing/duplicate IDs, unsupported schema version, sum/weight range and
+maximum counts before selection. Policy revision is an opaque evidence
+coordinate, not an algorithm version or ordered value. Candidate profile:
+fixed stable ordinal candidate order, integer basis points totaling 10,000,
+explicit hold when the chosen candidate is ineligible, bounded keys and
+finite candidate count. Select and record one
 versioned bucketing algorithm after independent golden vectors; the
 candidate v1 (only if a standard provider is insufficient) hashes bytes of
 ASCII "agent-teams.rollout-selection/v1" followed by a zero byte, then
@@ -321,8 +327,9 @@ the conditional algorithm, not a frozen API or completed runtime test.
 
 Fixture one: installation owner expands a staged feature to a subset and
 keeps unsupported old clients out. Fixture two: separate product selects
-review strategy for a cohort. Fixed external vectors, boundary 0/10,000,
-same target/policy re-evaluation, candidate reorder, invalid weights,
+review strategy for a cohort. Fixed external vectors, weights 0/10,000,
+bucket boundaries 0/9999 and exact thresholds, same target/policy
+re-evaluation, candidate reorder, invalid weights,
 unknown candidate, stale policy, unavailable provider, changed policy and
 intentional reassignment. Verify owner-held previous assignment behavior
 only if explicitly promised. A revoked target cannot perform effect even
@@ -360,14 +367,18 @@ library through an owned adapter. Owner supplies trusted issuer, exact
 intended audience semantics (including multi-audience policy), permitted
 algorithms, required token purpose/type, subject mapping and issuer-bound key
 source. The receiver supplies trusted verification time; never accept a
-timestamp from the request as authority. Bound accepted token size, claim
-shape, clock skew, maximum token age/lifetime and key freshness for the
-selected profile; explicitly require exp and the issuer's required time
+timestamp from the request as authority. Candidate trusted time argument:
+non-negative safe integer epoch seconds; choose and document the bounded
+time range and selected issuer's NumericDate semantics at profile freeze.
+Reject invalid units/ranges, rather than attempting to infer seconds from
+milliseconds. Bound token size, claim shape, clock skew, maximum token
+age/lifetime and key freshness for the selected profile; explicitly require exp and the issuer's required time
 claims, including iat when age is enforced. Treat all header
 and claim inputs as untrusted; never fetch a URL from token header or
-untrusted claims. No dynamic algorithm/key/issuer selection from attacker
-input. Exact claim mapping and required claims depend on the chosen issuer
-profile; reject human-session tokens at workload boundary (separate
+untrusted claims. Never select an issuer, accepted algorithm or key source from attacker
+input. An untrusted kid may only identify one allowed key in the already
+trusted issuer-bound keyset; ambiguous/unknown IDs refuse. Exact claim
+mapping and required claims depend on the chosen issuer profile; reject human-session tokens at workload boundary (separate
 audience/type and appropriate mutually exclusive validation rules). Do not
 invent a universal actor/delegation claim. If subject and actor differ,
 select an explicit supported protocol and validate its provenance; absence
@@ -397,7 +408,9 @@ rechecks current authority at actual effect admission. Never accept a stale
 key merely to keep service available; define exact freshness and overlap
 with issuer owner. Distinguish valid credential proof from receiver authorization. Return only
 the verified minimal subject/issuer/audience binding, relevant proof expiry
-and trusted profile/keyset identity to the receiver; no full claims object,
+and trusted profile/keyset identity to the receiver; do not represent the
+proof as usable beyond the selected token/key/policy validity horizon.
+No full claims object,
 raw token or authorization verdict. A JWT with ambiguous multiple audiences
 or a different purpose must not match a more permissive generic profile.
 If a token is replayable until expiry, state that; do not claim replay

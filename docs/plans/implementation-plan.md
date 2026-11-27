@@ -136,24 +136,23 @@ credentials store, authorization engine or replacement for Identity.
 Every package is a complete, independently useful technical capability,
 not a stage in a single platform implementation. The following work
 breakdown is the implementation checklist for the selected profile only.
-A0/B0/C0/D0 below are package investigation steps, distinct from the D0–D4
-architecture decision docket above. Stop after investigation if reuse
-eliminates the proposed package.
+The investigation rows are not additional architecture decisions. Stop
+after investigation if reuse eliminates the proposed package.
 
 | Slice | Deliverable | Excluded from this slice |
 | --- | --- | --- |
-| A0 | Compare actual RunPlan and Runtime binding reference sets; hand-write independent before/after outcomes | Global model, new registry, dependency migration |
+| A: investigate | Compare actual RunPlan and Runtime binding reference sets; hand-write independent before/after outcomes | Global model, new registry, dependency migration |
 | A1a | Exact comparison spec, closed key/observation types and bounded input admission | Persisting, ordering revisions, hashing |
 | A1b | Synchronous comparison and change evidence; one public feature | Diffing prompts/config contents, compatibility engine |
 | A1c | Ordinary packed consumer plus two different owner journeys; applicable real GM composition evidence | LMU update or provider replay |
-| B0 | Compare existing project and review export formats; agree with offline/transfer owner | CRDT, sync protocol, archive system |
+| B: investigate | Compare existing project and review export formats; agree with offline/transfer owner | CRDT, sync protocol, archive system |
 | B1a | Bounded manifest and logical ID validation, SHA-256 through maintained API | File paths, network, signer, schema migration |
 | B1b | Create and verify bundle over owned byte copies, all-or-nothing verification | Actual import transaction, staging service |
 | B1c | Two independent envelope fixtures; tamper/limit/mutation controls | Distributed restore, large-file streams |
-| C0 | Test existing OpenFeature provider or owner-native configuration against two real selection needs | Building a flag server |
+| C: investigate | Test existing OpenFeature provider or owner-native configuration against two real selection needs | Building a flag server |
 | C1a | If missing: pure policy/eligibility input validation and stable assignment algorithm | Store, mutable global context, live deployment |
 | C1b | Typed selection/hold/refusal; exact independent vectors and two owner fixtures | Sticky migration, A/B experiment analytics |
-| D0 | Name actual issuer, audience, token kind, allowed algorithms, key lifecycle and two compatible receivers | Speculative federation, human login, new IAM |
+| D: investigate | Name actual issuer, audience, token kind, allowed algorithms, key lifecycle and two compatible receivers | Speculative federation, human login, new IAM |
 | D1a | One trusted policy/keyset profile and maintained JOSE adapter; bound input | Custom cryptography, issuer/key fetching |
 | D1b | Verified identity evidence or refusal/unavailable; no raw token diagnostics | Product authorization, grants, token ledger |
 | D1c | Real signed controls, rotation and two receiver fixtures with independent policy checks | Token exchange, SPIFFE, immediate revocation |
@@ -240,7 +239,7 @@ candidate API. No new governance schema is required for the packet.
 
 | Checkpoint | Implementer output | Reviewer checks |
 | --- | --- | --- |
-| A0 or first selected investigation | Two independently specified use cases; existing code/library inventory; actual common operation or no-package result | Same semantics rather than similar field names; no duplicate GM/owner authority |
+| First selected investigation | Two independently specified use cases; existing code/library inventory; actual common operation or no-package result | Same semantics rather than similar field names; no duplicate GM/owner authority |
 | P0b source bootstrap | Actual recipe, reviewed plan and receipts, exact manifest/lock, one FMS profile, real Stack projects and actual native gates | No empty features, drifted content pins, unowned sources, duplicate compiler/checker or fake admission |
 | Core implementation | Small named operations, explicit rejection, bounded inputs, private implementation, curated declaration surface | Independent expected outputs, negative controls, no hidden deps or leaks |
 | Installed-candidate qualification | Clean built tarball(s), exact SHA/digest, two independently wired TEST consumers for the shared claim | Correct artifacts/native runtime, optional deps absent, negative contract case and applicable bad binding rejected |

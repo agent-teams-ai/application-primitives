@@ -25,6 +25,23 @@ only for actual async work (crypto/protocol); don't make pure comparison async.
 | Rollout Selection | selectRollout and assignment/outcome types, if C is needed | Selected hash API or standard provider; no A/B/D | Scope, policy revision, weights, eligibility: consumer |
 | Workload Identity | verifyWorkloadCredential and trust/evidence/outcome types | Selected maintained JOSE adapter dependency | Trusted issuer, keyset, time and actual receiver grants: consumer |
 
+For the proposed first slices, prefer the following small outcome surfaces.
+Field names and reason code examples are candidates, not another shared
+protocol or exhaustive enum. The actual package owns them.
+
+| Call | Successful or ordinary result | Expected non-success |
+| --- | --- | --- |
+| A compare | kind=compared; complete; ordered changes containing key and status | kind=refused; invalid-input, scope/contract-mismatch |
+| B create/verify | kind=created or verified; bundle with normalized manifest and byte copies | kind=refused; limit, unsupported-envelope, payload-mismatch |
+| C select | kind=selected; candidateId, policyRevision, algorithmRevision; or kind=hold with valid policy/algorithm evidence | kind=refused; invalid-policy or unavailable digest/provider, no hidden fallback |
+| D verify | kind=verified; minimal scoped evidence and proof validity | kind=refused for invalid credential; kind=unavailable for unavailable trust evidence |
+
+A's complete flag describes observation coverage, not compatibility.
+Known changes and unknown evidence may coexist. B's envelope is not
+an import receipt. C's hold is an ordinary policy outcome, not an
+exception. D's unavailable/refused distinction is diagnostic and never
+permits an effect. Keep outcome handling explicit at the product boundary.
+
 No common base interfaces, generic Result SDK, shared error classes, or
 required cross-package contracts. Keep diagnostics actionable and bounded:
 an expected refusal has a stable reason owned by the feature and field/key
@@ -123,6 +140,7 @@ cannot supply the common stable assignment guarantee:
 import { selectRollout } from "@agent-teams/rollout-selection";
 
 const policy = {
+  schemaVersion: 1 as const,
   revision: "preview-policy-7",
   scope: "project-fixture",
   namespace: "preview",
@@ -162,7 +180,7 @@ import { verifyWorkloadCredential } from "@agent-teams/workload-identity";
 const result = await verifyWorkloadCredential(
   rawToken,
   trustedWorkloadProfile, // receiver-owned issuer/audience/keyset/purpose
-  receiverClock.now(),    // trusted time, not a request field
+  receiverClock.nowEpochSeconds(), // trusted receiver time, not a request field
 );
 if (result.kind === "verified") {
   await receiverOwner.authorizeAndPerform(result.evidence, requestedEffect);
@@ -171,8 +189,8 @@ if (result.kind === "verified") {
 }
 ```
 
-The actual selected profile defines time unit, claim names, algorithm
-allowlist and key overlap. The receiver's product authorization uses
+The actual selected profile defines the trusted time range, claim names,
+algorithm allowlist and key overlap. The receiver's product authorization uses
 current grants, not a boolean derived from the token. It rechecks validity
 at effect admission when needed. No raw token in logging or diagnostics.
 Human-account binding, provider sessions, local-only execution and product
