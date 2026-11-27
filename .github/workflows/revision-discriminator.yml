@@ -14,5 +14,23 @@ jobs:
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version: '26.11.1'
-      - run: node --version
       - run: node --test experiments/revision-evidence/compare.test.ts
+      - name: Compile private TEST candidate using exact compiler
+        run: npm exec --yes --package=typescript@7.0.2 -- tsc --project packages/behavior-revisions/tsconfig.json
+      - name: Pack and test isolated consumers
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$GITHUB_WORKSPACE"
+          temp="$(mktemp -d)"
+          npm pack "$root/packages/behavior-revisions" --ignore-scripts --pack-destination "$temp"
+          archive="$temp/agent-teams-behavior-revisions-0.0.0.tgz"
+          sha256sum "$archive"
+          for fixture in run runtime; do
+            mkdir "$temp/$fixture"
+            cp "$root/packages/behavior-revisions/tests/consumers/$fixture.mjs" "$temp/$fixture/check.mjs"
+            cd "$temp/$fixture"
+            printf '{"private":true,"type":"module"}\n' > package.json
+            npm install --ignore-scripts --no-audit --no-fund "$archive"
+            node check.mjs
+          done
