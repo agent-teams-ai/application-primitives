@@ -67,3 +67,44 @@ test("changed and unknown coexist; no mutation of input order", () => {
     changes: [{ key: "a", status: "changed" }, { key: "b", status: "unknown" }] });
   assert.equal(before.entries[0]?.key, "b");
 });
+
+test("closed records reject extra and accessor fields without reading accessors", () => {
+  const spec: Spec = { ...run, required: ["k"], optional: [] };
+  const good = snapshot(run, [["k", known("a")]]);
+  assert.deepEqual(compare(spec, good, { ...good, extra: true } as Snapshot),
+    { kind: "refused", reason: "invalid-snapshot" });
+  assert.deepEqual(compare(spec, good, snapshot(run, [["k", { state: "unknown", revision: "a" } as Observation]])),
+    { kind: "refused", reason: "invalid-snapshot" });
+  const accessor = { ...good, get entries(): Snapshot["entries"] { throw new Error("must not read"); } };
+  assert.deepEqual(compare(spec, good, accessor), { kind: "refused", reason: "invalid-snapshot" });
+});
+
+test("UTF-8 bounds and Unicode identity are exact", () => {
+  const key = "😀".repeat(64);
+  const spec = { ...run, required: [key], optional: [] };
+  const good = snapshot(run, [[key, known("é".repeat(256))]]);
+  assert.deepEqual(compare(spec, good, good), {
+    kind: "compared", complete: true, changes: [{ key, status: "unchanged" }],
+  });
+  for (const invalid of ["\ud800", "😀".repeat(65), ""]) {
+    assert.deepEqual(compare({ ...run, required: [invalid], optional: [] }, good, good),
+      { kind: "refused", reason: "invalid-spec" });
+  }
+  assert.deepEqual(compare(spec, good, snapshot(run, [[key, known("é".repeat(257))]])),
+    { kind: "refused", reason: "invalid-snapshot" });
+  const unicode = { ...run, required: ["é", "e\u0301"], optional: [] };
+  const both = snapshot(run, [["é", known("1")], ["e\u0301", known("2")]]);
+  assert.deepEqual(compare(unicode, both, both), { kind: "compared", complete: true,
+    changes: [{ key: "e\u0301", status: "unchanged" }, { key: "é", status: "unchanged" }] });
+});
+
+test("duplicate observations refuse; successful output is detached", () => {
+  const spec = { ...run, required: ["k"], optional: [] };
+  const left = snapshot(run, [["k", known("a")]]);
+  const right = snapshot(run, [["k", known("b")]]);
+  assert.deepEqual(compare(spec, left, snapshot(run, [["k", known("a")], ["k", known("b")]])),
+    { kind: "refused", reason: "invalid-snapshot" });
+  const result = compare(spec, left, right);
+  Object.assign(right.entries[0]!, { key: "other" });
+  assert.deepEqual(result, { kind: "compared", complete: true, changes: [{ key: "k", status: "changed" }] });
+});

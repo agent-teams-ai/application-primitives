@@ -30,7 +30,19 @@ export type Outcome =
 const MAX_KEYS = 128;
 const MAX_TEXT = 256;
 const MAX_REVISION = 512;
+const MAX_BYTES = 128 * 1024;
 const encoder = new TextEncoder();
+
+function record(value: unknown, keys: readonly string[]): value is Record<string, unknown> {
+  if (typeof value !== "object" || value === null) return false;
+  const proto = Object.getPrototypeOf(value);
+  if (proto !== Object.prototype && proto !== null) return false;
+  const own = Reflect.ownKeys(value);
+  return own.length === keys.length && keys.every(key => {
+    const descriptor = Object.getOwnPropertyDescriptor(value, key);
+    return descriptor !== undefined && "value" in descriptor;
+  });
+}
 
 function bounded(value: unknown, limit: number): value is string {
   return typeof value === "string" && value.length > 0 &&
@@ -38,7 +50,7 @@ function bounded(value: unknown, limit: number): value is string {
     encoder.encode(value).length <= limit;
 }
 
-function validScope(value: Scope): boolean {
+function validScope(value: Record<string, unknown>): value is Record<string, unknown> & Scope {
   return bounded(value.contract, MAX_TEXT) && bounded(value.revision, MAX_TEXT) &&
     bounded(value.scope, MAX_TEXT);
 }
@@ -48,22 +60,28 @@ function matches(spec: Scope, snapshot: Scope): boolean {
     spec.revision === snapshot.revision && spec.scope === snapshot.scope;
 }
 
-function index(snapshot: Snapshot, allowed: ReadonlySet<string>,
-  required: readonly string[]): Map<string, Observation> | undefined {
-  if (!Array.isArray(snapshot.entries) || snapshot.entries.length > MAX_KEYS) return;
+function index(snapshot: Record<string, unknown>, allowed: ReadonlySet<string>,
+  required: ReadonlySet<string>): Map<string, Observation> | undefined {
+  if (!validScope(snapshot) || !Array.isArray(snapshot.entries) ||
+    snapshot.entries.length > MAX_KEYS) return;
+  let bytes = encoder.encode(snapshot.contract).length +
+    encoder.encode(snapshot.revision).length + encoder.encode(snapshot.scope).length;
   const result = new Map<string, Observation>();
-  for (const entry of snapshot.entries) {
-    if (!entry || !bounded(entry.key, MAX_TEXT) ||
+  for (const entry of snapshot.entries as unknown[]) {
+    if (!record(entry, ["key", "observation"]) || !bounded(entry.key, MAX_TEXT) ||
       !allowed.has(entry.key) || result.has(entry.key)) return;
+    bytes += encoder.encode(entry.key).length;
     const observation = entry.observation;
-    if (!observation || typeof observation !== "object") return;
-    if (observation.state === "known" && bounded(observation.revision, MAX_REVISION)) {
+    if (record(observation, ["state", "revision"]) &&
+      observation.state === "known" && bounded(observation.revision, MAX_REVISION)) {
+      bytes += encoder.encode(observation.revision).length;
       result.set(entry.key, { state: "known", revision: observation.revision });
-    } else if (observation.state === "unknown") {
+    } else if (record(observation, ["state"]) && observation.state === "unknown") {
       result.set(entry.key, { state: "unknown" });
     } else return;
+    if (bytes > MAX_BYTES) return;
   }
-  if (required.some(key => !result.has(key))) return;
+  for (const key of required) if (!result.has(key)) return;
   return result;
 }
 
@@ -74,20 +92,32 @@ function status(before: Observation | undefined, after: Observation | undefined)
   return before.revision === after.revision ? "unchanged" : "changed";
 }
 
-/** TEST-only comparison of trusted plain data, not an untrusted wire decoder. */
+/** TEST-only comparison of trusted plain data, not a hostile object or wire decoder. */
 export function compare(spec: Spec, before: Snapshot, after: Snapshot): Outcome {
-  if (!validScope(spec) || !Array.isArray(spec.required) || !Array.isArray(spec.optional) ||
+  if (!record(spec, ["contract", "revision", "scope", "required", "optional"]) ||
+    !validScope(spec) || !Array.isArray(spec.required) || !Array.isArray(spec.optional) ||
     spec.required.length + spec.optional.length > MAX_KEYS) {
     return { kind: "refused", reason: "invalid-spec" };
   }
   const allowed = new Set<string>();
-  for (const key of [...spec.required, ...spec.optional]) {
-    if (!bounded(key, MAX_TEXT) || allowed.has(key)) return { kind: "refused", reason: "invalid-spec" };
-    allowed.add(key);
+  const required = new Set<string>();
+  let bytes = encoder.encode(spec.contract).length +
+    encoder.encode(spec.revision).length + encoder.encode(spec.scope).length;
+  for (const [list, isRequired] of [[spec.required, true], [spec.optional, false]] as const) {
+    for (const key of list as readonly unknown[]) {
+      if (!bounded(key, MAX_TEXT) || allowed.has(key)) return { kind: "refused", reason: "invalid-spec" };
+      bytes += encoder.encode(key).length;
+      if (bytes > MAX_BYTES) return { kind: "refused", reason: "invalid-spec" };
+      allowed.add(key);
+      if (isRequired) required.add(key);
+    }
   }
+  if (!record(before, ["contract", "revision", "scope", "entries"]) ||
+    !record(after, ["contract", "revision", "scope", "entries"]) ||
+    !validScope(before) || !validScope(after)) return { kind: "refused", reason: "invalid-snapshot" };
   if (!matches(spec, before) || !matches(spec, after)) return { kind: "refused", reason: "scope-mismatch" };
-  const left = index(before, allowed, spec.required);
-  const right = index(after, allowed, spec.required);
+  const left = index(before, allowed, required);
+  const right = index(after, allowed, required);
   if (!left || !right) return { kind: "refused", reason: "invalid-snapshot" };
   const keys = [...new Set([...left.keys(), ...right.keys()])].sort();
   const changes = keys.map(key => ({ key, status: status(left.get(key), right.get(key)) }));
