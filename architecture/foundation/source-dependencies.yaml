@@ -1,0 +1,49 @@
+schemaVersion: 3
+workspace:
+  kind: pnpm
+  manifest: pnpm-workspace.yaml
+rootPackage: true
+packageRoots:
+  - packages
+governedRoots:
+  - packages/behavior-revisions/src
+  - packages/behavior-revisions/tests
+  - tools
+boundaries:
+  - id: revisions.application
+    roots: [packages/behavior-revisions/src/features/revision-evidence/application]
+    entrypoints: [packages/behavior-revisions/src/features/revision-evidence/application/compare.ts]
+    dependencyMode: runtime
+    allow:
+      boundaries: []
+      packages: []
+      builtins: []
+      runtimeReferences: []
+  - id: revisions.api
+    roots: [packages/behavior-revisions/src/index.ts]
+    entrypoints: [packages/behavior-revisions/src/index.ts]
+    dependencyMode: runtime
+    packageExports: [.]
+    allow:
+      boundaries: [revisions.application]
+      packages: []
+      builtins: []
+      runtimeReferences: []
+  - id: revisions.tests
+    roots: [packages/behavior-revisions/tests]
+    entrypoints: []
+    dependencyMode: runtime
+    allow:
+      boundaries: [revisions.application, revisions.api]
+      packages: ["@agent-teams/behavior-revisions"]
+      builtins: ["node:assert/strict", "node:test"]
+      runtimeReferences: []
+  - id: workspace.tools
+    roots: [tools]
+    entrypoints: []
+    dependencyMode: runtime
+    allow:
+      boundaries: []
+      packages: ["@agent-teams/feature-module-standard", "@agent-teams/engineering-foundation", "@get-modular/conformance", yaml]
+      builtins: ["node:assert/strict", "node:crypto", "node:fs/promises", "node:os", "node:path", "node:child_process", "node:util", "node:url"]
+      runtimeReferences: []

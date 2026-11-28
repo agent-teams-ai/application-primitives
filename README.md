@@ -2,8 +2,8 @@
 
 Independent, selectively adopted technical libraries for the Agent Teams ecosystem.
 
-**Status:** architecture planning. No runtime package, API, release, repository
-admission or production qualification is claimed yet.
+**Status:** Behavior Revisions private TEST implementation. No production
+admission, release or product adoption is claimed.
 
 The goal is to share useful technical mechanisms once, without a universal
 runtime, a common business domain or mandatory dependencies for every product.
@@ -15,6 +15,7 @@ runtime, a common business domain or mandatory dependencies for every product.
 - [Dependency, composition and delivery architecture](docs/architecture/dependencies-and-delivery.md)
 - [Consumer usage and authoring guide](docs/architecture/consumer-usage.md)
 - [Repository bootstrap](BOOTSTRAP.md)
+- [Local module mapping](docs/architecture/module-adoption.md)
 - [Plan self-review and corrections](docs/reviews/plan-review-2026-11-27.md)
 - [Agent instructions](AGENTS.md)
 

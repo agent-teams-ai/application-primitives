@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "status": "adopted",
+  "standard": {
+    "id": "agent-teams.feature-module-standard",
+    "version": "v1.1",
+    "repository": "agent-teams-ai/.github",
+    "commit": "8636f328f4ac7b1b6eeb764d1414391849fdc783",
+    "path": "docs/architecture/feature-module-standard/v1.1.md",
+    "digest": "sha256:cfa088ef7396139554fe5e3bcc839271b23299c6b60c569a3a7f1cd7c9f0bc6c"
+  },
+  "architectureDocument": "docs/architecture/module-adoption.md",
+  "decisionRecords": [
+    "docs/decisions/0001-behavior-revisions-test-profile.md"
+  ],
+  "productionRoots": [
+    "packages"
+  ],
+  "applicationRoots": [],
+  "excludedRoots": [
+    "tools"
+  ],
+  "extensions": [],
+  "deviations": [],
+  "topology": {
+    "sourcePolicy": "architecture/foundation/source-dependencies.yaml"
+  },
+  "modules": [
+    {
+      "id": "behavior-revisions",
+      "role": "library",
+      "root": "packages/behavior-revisions",
+      "sourceRoot": "packages/behavior-revisions/src",
+      "testRoots": [
+        "packages/behavior-revisions/tests"
+      ],
+      "testFeaturesRoot": "packages/behavior-revisions/tests/features",
+      "features": [
+        {
+          "id": "revision-evidence",
+          "root": "packages/behavior-revisions/src/features/revision-evidence",
+          "layers": [
+            {
+              "role": "application",
+              "root": "packages/behavior-revisions/src/features/revision-evidence/application"
+            }
+          ]
+        }
+      ],
+      "surfaces": {
+        "public": [
+          "packages/behavior-revisions/src/features/revision-evidence/application/compare.ts"
+        ]
+      },
+      "moduleAssembly": [
+        "packages/behavior-revisions/src/index.ts"
+      ],
+      "generatedRoots": []
+    }
+  ],
+  "enforcementCommands": [
+    "pnpm architecture:check",
+    "pnpm topology:check",
+    "pnpm quality:coverage:scope",
+    "pnpm quality:coverage",
+    "pnpm check"
+  ]
+}

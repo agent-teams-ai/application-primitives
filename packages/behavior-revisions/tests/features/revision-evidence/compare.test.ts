@@ -1,13 +1,13 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { compare, type Observation, type Scope, type Snapshot, type Spec } from "./compare.ts";
+import { compareRevisionSets as compare, type Observation, type Scope, type Snapshot, type Spec } from "../../../src/features/revision-evidence/application/compare.ts";
 
-const run = { contract: "run-plan", revision: "1", scope: "run-1" };
-const runtime = { contract: "binding", revision: "1", scope: "session-1" };
+const run = { schemaVersion: 1 as const, contract: "run-plan", revision: "1", scope: "run-1" };
+const runtime = { schemaVersion: 1 as const, contract: "binding", revision: "1", scope: "session-1" };
 const known = (revision: string): Observation => ({ state: "known", revision });
-const unknown: Observation = { state: "unknown" };
+const unknown: Observation = { state: "unknown", reason: "unobserved" };
 function snapshot(scope: Scope, entries: readonly (readonly [string, Observation])[]): Snapshot {
-  return { ...scope, entries: entries.map(([key, observation]) => ({ key, observation })) };
+  return { ...scope, schemaVersion: 1, entries: entries.map(([key, observation]) => ({ key, observation })) };
 }
 
 test("Orchestrator: compare topology and policy, not run authority", () => {
@@ -105,6 +105,24 @@ test("duplicate observations refuse; successful output is detached", () => {
   assert.deepEqual(compare(spec, left, snapshot(run, [["k", known("a")], ["k", known("b")]])),
     { kind: "refused", reason: "invalid-snapshot" });
   const result = compare(spec, left, right);
-  Object.assign(right.entries[0]!, { key: "other" });
+  const entry = right.entries[0];
+  assert.ok(entry);
+  Object.assign(entry, { key: "other" });
   assert.deepEqual(result, { kind: "compared", complete: true, changes: [{ key: "k", status: "changed" }] });
+});
+
+test("schema, observation reason, dense arrays and accessor indices are checked", () => {
+  const spec: Spec = { ...run, required: ["k"], optional: [] };
+  const good = snapshot(run, [["k", known("a")]]);
+  assert.deepEqual(compare(spec, good, { ...good, schemaVersion: 2 } as unknown as Snapshot),
+    { kind: "refused", reason: "invalid-snapshot" });
+  const badObservation = { state: "unknown", reason: "other" } as unknown as Observation;
+  assert.deepEqual(compare(spec, good, snapshot(run, [["k", badObservation]])),
+    { kind: "refused", reason: "invalid-snapshot" });
+  const entries = [...good.entries];
+  Object.defineProperty(entries, "0", { get() { throw new Error("must not read index"); } });
+  assert.deepEqual(compare(spec, good, { ...good, entries }),
+    { kind: "refused", reason: "invalid-snapshot" });
+  assert.deepEqual(compare(spec, good, { ...good, entries: new Array<Snapshot["entries"][number]>(1) }),
+    { kind: "refused", reason: "invalid-snapshot" });
 });

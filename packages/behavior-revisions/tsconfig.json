@@ -1,20 +1,14 @@
 {
+  "extends": "../../tsconfig.base.json",
   "compilerOptions": {
-    "target": "ES2022",
-    "module": "NodeNext",
-    "moduleResolution": "NodeNext",
-    "strict": true,
-    "noUncheckedIndexedAccess": true,
-    "exactOptionalPropertyTypes": true,
     "declaration": true,
     "rootDir": "src",
     "outDir": "dist",
-    "lib": [
-      "ES2022",
-      "DOM"
-    ],
     "types": [],
-    "skipLibCheck": false
+    "lib": [
+      "ES2024",
+      "DOM"
+    ]
   },
   "include": [
     "src/**/*.ts"
