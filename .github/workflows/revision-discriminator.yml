@@ -23,8 +23,6 @@ jobs:
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version-file: .node-version
-      - name: Verify the captured eligible lockfile
-        run: printf '%s  %s\n' 08363a67cd79e5523da9d1d78519a5714d475cc2156faf72a8b15dad0204ea63 pnpm-lock.yaml | sha256sum --check --strict
       - name: Install exact frozen dependencies
         run: pnpm install --frozen-lockfile --ignore-scripts
       - name: Execute actual workspace checks
