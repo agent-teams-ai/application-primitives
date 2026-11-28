@@ -32,16 +32,16 @@ boundaries:
   - id: revisions.tests
     roots: [packages/behavior-revisions/tests]
     entrypoints: []
-    dependencyMode: runtime
+    dependencyMode: development
     allow:
       boundaries: [revisions.application, revisions.api]
-      packages: ["@agent-teams/behavior-revisions"]
+      packages: []
       builtins: ["node:assert/strict", "node:test"]
       runtimeReferences: []
   - id: workspace.tools
     roots: [tools]
     entrypoints: []
-    dependencyMode: runtime
+    dependencyMode: development
     allow:
       boundaries: []
       packages: ["@agent-teams/feature-module-standard", "@agent-teams/engineering-foundation", "@get-modular/conformance", yaml]

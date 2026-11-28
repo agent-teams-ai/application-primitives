@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { compareRevisionSets, type Spec, type Snapshot } from "@agent-teams/behavior-revisions";
+import { compareRevisionSets, type Spec, type Snapshot } from "../../../../src/index.ts";
 const scope = { schemaVersion: 1 as const, contract: "run-plan", revision: "1", scope: "run-1" };
 const spec: Spec = { ...scope, required: ["topology", "policy"], optional: [] };
 const snapshot = (policy: string): Snapshot => ({ ...scope, entries: [

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
@@ -18,7 +18,12 @@ try {
   for (const fixture of ["run", "runtime"]) {
     const cwd = join(temp, fixture);
     await mkdir(cwd);
-    await copyFile(join(packageRoot, "tests/features/revision-evidence/consumers", fixture + ".ts"), join(cwd, "check.ts"));
+    const source = await readFile(join(packageRoot, "tests/features/revision-evidence/consumers", fixture + ".ts"), "utf8");
+    // Same independent oracle, with exactly the public package boundary
+    // substituted for its workspace source entrypoint in the isolated consumer.
+    const sourceImport = 'from "../../../../src/index.ts"';
+    assert.equal(source.split(sourceImport).length, 2);
+    await writeFile(join(cwd, "check.ts"), source.replace(sourceImport, 'from "@agent-teams/behavior-revisions"'));
     await writeFile(join(cwd, "package.json"), JSON.stringify({ private: true, type: "module",
       packageManager: "pnpm@11.20.0", dependencies: { "@agent-teams/behavior-revisions": "file:" + archive } }));
     await writeFile(join(cwd, ".npmrc"), "ignore-scripts=true\n");
