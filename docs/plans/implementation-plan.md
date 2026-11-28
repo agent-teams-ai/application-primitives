@@ -233,10 +233,12 @@ production adoption. An unselected stronger profile is not a gate for other work
 ### First implementation handoff
 
 ADR-0001 records the completed A1 selection and independent B/C/D
-dispositions. The current implementation qualifies the selected opaque
-string-key comparison against two independently specified TEST owner
-mappings, full workspace checks and installed package bytes. Finish
-review and exact-head verification; central production admission and
+dispositions. Hosted workspace run 46142388460 qualified the selected
+opaque string-key comparison, full then-configured workspace checks and
+both independently specified installed TEST owner mappings at 1709db6.
+That historical run did not include the dedicated format gate. Every
+successor requires its own complete native gate and independent review;
+central production admission and
 actual product integrations remain distinct. Do not reopen D1 merely
 to choose a different representation. Contract changes require a reviewed
 successor decision. Do not implement fingerprints, B, C or D under A.

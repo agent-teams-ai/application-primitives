@@ -27,3 +27,24 @@ jobs:
         run: pnpm install --frozen-lockfile --ignore-scripts
       - name: Execute actual workspace checks
         run: pnpm check
+      - name: Report pinned formatter repair diff on failure
+        if: failure()
+        run: |
+          if ! pnpm format:check; then
+            node --input-type=module <<'JS'
+          import { createRequire } from "node:module";
+          import { dirname, join } from "node:path";
+          import { readFileSync } from "node:fs";
+          import { execFileSync } from "node:child_process";
+          const require = createRequire(import.meta.url);
+          const stackManifest = require.resolve("stack-toolchain/package.json");
+          const stackRequire = createRequire(stackManifest);
+          const formatter = join(dirname(stackRequire.resolve("oxfmt/package.json")), "bin", "oxfmt");
+          const config = join(dirname(stackManifest), "presets", "format.json");
+          const paths = JSON.parse(readFileSync("toolchain.config.json", "utf8")).format.paths;
+          execFileSync(process.execPath, [formatter, "--config", config, "--disable-nested-config", "--", ...paths], { stdio: "inherit" });
+          JS
+            node tools/project-topology.ts --write
+            git diff --no-ext-diff --no-color --stat
+            git diff --no-ext-diff --no-color
+          fi

@@ -11,6 +11,20 @@ const temp = await mkdtemp(join(tmpdir(), "primitives-packed-"));
 function pnpm(args: string[], cwd: string): void {
   execFileSync("pnpm", args, { cwd, stdio: "inherit" });
 }
+const dependencyFields = [
+  "dependencies",
+  "optionalDependencies",
+  "peerDependencies",
+  "peerDependenciesMeta",
+  "bundleDependencies",
+  "bundledDependencies",
+] as const;
+function assertDependencyFreeManifest(manifest: unknown): asserts manifest is Record<string, unknown> {
+  assert.ok(typeof manifest === "object" && manifest !== null && !Array.isArray(manifest));
+  for (const field of dependencyFields) {
+    assert.ok(!(field in manifest), `Packed manifest must not declare ${field}`);
+  }
+}
 try {
   pnpm(["pack", "--pack-destination", temp], packageRoot);
   const archive = join(temp, "agent-teams-behavior-revisions-0.0.0.tgz");
@@ -30,7 +44,13 @@ try {
     pnpm(["install", "--ignore-scripts", "--offline"], cwd);
     pnpm(["install", "--frozen-lockfile", "--ignore-scripts", "--offline"], cwd);
     const manifest: unknown = JSON.parse(await readFile(join(cwd, "node_modules/@agent-teams/behavior-revisions/package.json"), "utf8"));
-    assert.ok(typeof manifest === "object" && manifest !== null && !("dependencies" in manifest));
+    assertDependencyFreeManifest(manifest);
+    for (const field of dependencyFields) {
+      assert.throws(
+        () => assertDependencyFreeManifest({ ...manifest, [field]: {} }),
+        { message: `Packed manifest must not declare ${field}` },
+      );
+    }
     // Strict declaration check against the installed artifact, with the producer's admitted compiler.
     await writeFile(join(cwd, "tsconfig.json"), JSON.stringify({ compilerOptions: {
       target: "ES2024", module: "NodeNext", moduleResolution: "NodeNext", strict: true,

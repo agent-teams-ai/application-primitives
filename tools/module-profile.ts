@@ -70,6 +70,7 @@ function module(value: unknown) {
 
 export function parseModuleProfile(value: unknown) {
   const profile = record(value);
+  assert.equal(profile.schemaVersion, 1, "Unsupported FMS profile schemaVersion");
   const standard = record(profile.standard);
   assert.equal(standard.id, STANDARD.id);
   assert.equal(standard.version, STANDARD.version);
