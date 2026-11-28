@@ -19,7 +19,5 @@ runtime, a common business domain or mandatory dependencies for every product.
 - [Plan self-review and corrections](docs/reviews/plan-review-2026-11-27.md)
 - [Agent instructions](AGENTS.md)
 
-The proposed first package is Behavior Revisions, conditional on useful shared
-semantics. Portable Data, Rollout Selection and Workload Identity are
-independent candidates, not placeholders or an approved implementation backlog.
+Behavior Revisions is the first private TEST package. The [local decision](docs/decisions/0001-behavior-revisions-test-profile.md) records the selected contract and the independent defer dispositions for Portable Data, Rollout Selection and Workload Identity. No placeholder packages.
 Offline-first synchronization and Task Verification remain separate workstreams.

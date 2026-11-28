@@ -49,7 +49,7 @@
       ],
       "surfaces": {
         "public": [
-          "packages/behavior-revisions/src/features/revision-evidence/application/compare.ts"
+          "packages/behavior-revisions/src/features/revision-evidence/application/use-cases/compare-revision-sets.ts"
         ]
       },
       "moduleAssembly": [

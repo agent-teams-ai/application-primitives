@@ -12,7 +12,7 @@ governedRoots:
 boundaries:
   - id: revisions.application
     roots: [packages/behavior-revisions/src/features/revision-evidence/application]
-    entrypoints: [packages/behavior-revisions/src/features/revision-evidence/application/compare.ts]
+    entrypoints: [packages/behavior-revisions/src/features/revision-evidence/application/use-cases/compare-revision-sets.ts]
     dependencyMode: runtime
     allow:
       boundaries: []

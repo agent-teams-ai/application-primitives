@@ -1,12 +1,20 @@
 # Proposed package contracts and qualification
 
-Status: design candidates, not accepted public APIs. Names and examples
+Status: A has a selected private TEST contract; B/C/D remain design candidates, not accepted public APIs. Names and examples
 describe the first useful scope; no code or production guarantees exist.
 Review the [decision docket and estimates](../plans/implementation-plan.md)
 before selecting a profile, and use [dependency architecture](dependencies-and-delivery.md).
 Each package has an explicit stop rule. Unrelated profiles remain independent.
 
 ## A. Behavior Revisions — reference-set evidence
+
+The selected private TEST API uses opaque string keys and flat contract,
+revision and scope coordinates, as recorded in the [local TEST decision](../decisions/0001-behavior-revisions-test-profile.md)
+and [consumer guide](consumer-usage.md). The tuple form below is retained
+only as historical candidate rationale, not a supported input format.
+Schema version 1 is explicit on both spec and snapshots; the unknown
+observation reason remains explicit. No production API freeze or browser
+qualification is claimed.
 
 ### Problem and ownership
 

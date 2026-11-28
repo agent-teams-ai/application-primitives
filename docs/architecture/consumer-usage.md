@@ -1,9 +1,8 @@
 # Consumer usage and authoring guide
 
-Status: proposed, implementation handoff. The examples below illustrate
+Status: A private TEST implementation; B/C/D remain proposed. The examples below illustrate
 minimal caller-facing APIs from the [package contracts](package-contracts.md).
-They are TypeScript sketches, not executable examples, published exports or
-frozen interfaces. Product-local variables and functions are intentionally
+B/C/D are TypeScript sketches; A is the implemented private TEST shape, not a published production API. Product-local variables and functions are intentionally
 named as such. Do not copy them into production without the selected contract
 and real compile/qualification evidence. The [plan](../plans/implementation-plan.md)
 owns priority, scope and estimates.
@@ -31,7 +30,7 @@ protocol or exhaustive enum. The actual package owns them.
 
 | Call | Successful or ordinary result | Expected non-success |
 | --- | --- | --- |
-| A compare | kind=compared; complete; ordered changes containing key and status | kind=refused; invalid-input, scope/contract-mismatch |
+| A compare | kind=compared; complete; ordered changes containing key and status | kind=refused; invalid-spec, invalid-snapshot, scope-mismatch |
 | B create/verify | kind=created or verified; bundle with normalized manifest and byte copies | kind=refused; limit, unsupported-envelope, payload-mismatch |
 | C select | kind=selected; candidateId, policyRevision, algorithmRevision; or kind=hold with valid policy/algorithm evidence | kind=refused; invalid-policy or unavailable digest, no hidden fallback |
 | D verify | kind=verified; minimal scoped evidence and proof validity | kind=refused for invalid credential; kind=unavailable for unavailable trust evidence |
@@ -57,44 +56,29 @@ outcome tags below; no need to add unrelated methods for symmetry.
 
 ## 2. A — compare admitted revision evidence
 
-Caller owns the comparison spec; the package owns normalization, validation
-and comparison. Illustrative single-call usage:
+The selected private TEST shape uses owner-issued opaque string keys
+under one exact comparison contract and scope. It is the only supported
+shape; there is no tuple-compatibility layer. See the
+[local TEST decision](../decisions/0001-behavior-revisions-test-profile.md).
 
 ```ts
-import { compareRevisionSets } from "@agent-teams/behavior-revisions";
-
-// Tuple-key candidate; simplify consistently if D1 selects owner-issued keys.
-const key = { authority: "orchestrator", kind: "instructions", subject: "lead" };
-const spec = {
-  comparisonContract: { id: "run-evidence", revision: "1" },
-  scope: "run-fixture-17",
-  requiredKeys: [key],
-  optionalKeys: [],
-};
-const before = {
-  schemaVersion: 1 as const,
-  comparisonContract: spec.comparisonContract,
-  scope: spec.scope,
-  entries: [{ key, observation: { state: "known" as const, revision: "i2" } }],
-};
-const after = {
-  ...before,
-  entries: [{ key, observation: { state: "known" as const, revision: "i3" } }],
-};
-const result = compareRevisionSets(spec, before, after);
-if (result.kind === "compared") {
-  // complete: true; exactly one change with status "changed"
-  // consumer decides whether to replan, not the comparator
-}
+import { compareRevisionSets, type Spec, type Snapshot } from "@agent-teams/behavior-revisions";
+const scope = { schemaVersion: 1 as const, contract: "run-plan", revision: "1", scope: "run-1" };
+const spec: Spec = { ...scope, required: ["topology", "policy"], optional: [] };
+const snapshot = (policy: string): Snapshot => ({ ...scope, entries: [
+  { key: "topology", observation: { state: "known", revision: "T1" } },
+  { key: "policy", observation: { state: "known", revision: policy } },
+] });
+const result = compareRevisionSets(spec, snapshot("P1"), snapshot("P2"));
+// compared, complete: true, policy changed, topology unchanged
 ```
 
-Keep caller-local RunPlan identities, policy snapshots and persistence.
-Do not use the package to rewrite prompts, generate IDs for all modules,
-or implement a second version repository. No opaque class or snapshot
-constructor is necessary for ordinary usage. If the expected observation
-is unavailable, supply an explicit unknown entry; never turn omitted
-required evidence into a passing comparison. Report known changes even
-when other observations are incomplete.
+The isolated installed Run fixture exercises these same inputs and
+independent expected results. Unknown observations include reason
+unobserved or unavailable; a missing required key refuses. The output
+does not establish execution compatibility, authority or actual product
+adoption. The supported TEST environment is the selected Node 26 profile.
+No browser or other runtime claim is made.
 
 ## 3. B — export and verify a bounded logical bundle
 

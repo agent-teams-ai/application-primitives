@@ -1,9 +1,10 @@
 # Bootstrap and admission plan
 
-Status: planning only, 2026-11-27. This file is the proposed local adoption
-sequence, not a completed bootstrap or accepted ADR. The repository was
-created empty and initialized for documentation. Do not fabricate production
-roots, profiles, receipts, lockfiles, or acceptance statuses.
+Status: private TEST bootstrap under qualification, 2026-11-28. The actual
+workspace has one package, a real profile, generated native lockfile and
+local gates. See [module mapping and run evidence](docs/architecture/module-adoption.md)
+and the [local TEST decision](docs/decisions/0001-behavior-revisions-test-profile.md).
+Central production admission, scaffold receipt and release are not claimed.
 
 ## Source baseline
 
@@ -54,7 +55,7 @@ the historical donor revision above; refresh source and published
 package eligibility at execution rather than silently copying pins.
 
 The central [Stack catalog PR #474](https://github.com/agent-teams-ai/.github/pull/474)
-is open at this inspection, not accepted policy. Use the central maintained
+is now merged. Use the central maintained
 reference and the reviewed current selection route, not floating "latest".
 The [admission successor #447](https://github.com/agent-teams-ai/.github/pull/447)
 is also open: the older recognizer does not accept current v5 topology and
@@ -67,8 +68,8 @@ the actual admitted compatible route. Recheck these PRs before execution.
 
 Planning files may exist before production bootstrap. This document does
 not select a package version, register a fake module or make a claim that
-an unconfigured repo already complies. The first materialized package may
-be A or another justified candidate if A's discriminator fails.
+an unconfigured repo already complies. The first materialized private TEST package is A. Preserve the
+actual admission and release gates.
 
 1. Refresh the authoritative sources, releases, supported toolchain tuple,
    and central registration inventory. Classify this repo with its actual

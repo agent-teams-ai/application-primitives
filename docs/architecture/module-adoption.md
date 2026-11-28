@@ -13,3 +13,5 @@ The current central admission successor remains separate. Do not
 describe this mapping as production admission or completed qualification.
 
 Frozen run [46141235935](https://github.com/agent-teams-ai/application-primitives/actions/runs/46141235935) verified both generated file digests, but pnpm refused two releases inside its default 24-hour supply-chain window. Select the preceding published train (Foundation 4.0.3/FMS 0.4.4/Stack 0.4.0, November 27 08:02 UTC); retain the age policy unchanged. This preparation regenerates the lock once, then the next reviewed commit restores the frozen-only workflow.
+
+Run [46141406672](https://github.com/agent-teams-ai/application-primitives/actions/runs/46141406672) installed the age-eligible cohort with frozen lock and passed Stack doctor, registry/dev-only, compile, topology and FMS actual graph. GM layout rejected a source file immediately under application/. Move the one operation into application/use-cases, update the owned profile/entrypoint and its derived digest. Retain the generated eligible lock and restore frozen-only CI. The complete route remains unqualified until successful on the final source.

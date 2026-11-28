@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { compareRevisionSets as compare, type Observation, type Scope, type Snapshot, type Spec } from "../../../src/features/revision-evidence/application/compare.ts";
+import { compareRevisionSets as compare, type Observation, type Scope, type Snapshot, type Spec } from "../../../src/features/revision-evidence/application/use-cases/compare-revision-sets.ts";
 
 const run = { schemaVersion: 1 as const, contract: "run-plan", revision: "1", scope: "run-1" };
 const runtime = { schemaVersion: 1 as const, contract: "binding", revision: "1", scope: "session-1" };

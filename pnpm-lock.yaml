@@ -24,11 +24,11 @@ importers:
   .:
     devDependencies:
       '@agent-teams/engineering-foundation':
-        specifier: 4.1.0
-        version: 4.1.0(@types/node@26.6.11)
+        specifier: 4.0.3
+        version: 4.0.3(@types/node@26.6.11)
       '@agent-teams/feature-module-standard':
-        specifier: 0.4.5
-        version: 0.4.5(@agent-teams/engineering-foundation@4.1.0(@types/node@26.6.11))
+        specifier: 0.4.4
+        version: 0.4.4(@agent-teams/engineering-foundation@4.0.3(@types/node@26.6.11))
       '@get-modular/conformance':
         specifier: 'catalog:'
         version: 0.5.2(@get-modular/assembly@0.8.0)(@get-modular/core@0.8.0)(@get-modular/resources@0.2.2)
@@ -53,13 +53,13 @@ packages:
     resolution: {integrity: sha512-a6SOuytNOoKJVW+pp51AUMhrjzTvbYvro6nUuAFqmu0l0G63xkSAnhpwlaPJbHSbSBvoIawm8z+nL8OVMFIY3A==}
     engines: {node: ^24.18.0 || ^26.0.0, pnpm: '>=11.17.0 <12'}
 
-  '@agent-teams/engineering-foundation@4.1.0':
-    resolution: {integrity: sha512-4ClOx9/iMUt3s6Y3GwEd75F2SAn34YcjPHneyVA1atu8F1LoW5lG4xWSk9Lxufh+Dh/TyxJtxo68UR/fCcQXuw==}
+  '@agent-teams/engineering-foundation@4.0.3':
+    resolution: {integrity: sha512-D/q979O6OOhsS3IpkwKwb1wNDcXcJESKbYATz7Gk8biiXYxC2tIGi5S9er/DQDbghOnzrilipKxvTMJZ1GGolg==}
     engines: {node: ^24.18.0 || ^26.0.0, pnpm: '>=11.17.0 <12'}
     hasBin: true
 
-  '@agent-teams/feature-module-standard@0.4.5':
-    resolution: {integrity: sha512-zMovtDFGnOW4V42gxWk7N1bbxMYIbdAE7AkcuCUcez3wASUNS8wWsrrRgh8AqsLowLsblFiMsRIS8MU3axmCXA==}
+  '@agent-teams/feature-module-standard@0.4.4':
+    resolution: {integrity: sha512-lLdGN28pgVZ6Elyz7/qWhnZ5w3zSx852cljHcPGyQlD4G1f/iFqC7WkUEdAF5EYgggj5VLmdXvqmvVMy0Qk4fQ==}
     engines: {node: ^24.18.0 || ^26.0.0, pnpm: '>=11.17.0 <12'}
     peerDependencies:
       '@agent-teams/engineering-foundation': ^1.8.0 || ^2.0.0 || ^3.0.0 || ^4.0.0
@@ -1372,7 +1372,7 @@ snapshots:
       ajv: 8.20.0
       yaml: 2.9.0
 
-  '@agent-teams/engineering-foundation@4.1.0(@types/node@26.6.11)':
+  '@agent-teams/engineering-foundation@4.0.3(@types/node@26.6.11)':
     dependencies:
       '@agent-teams/document-authoring': 0.3.9
       '@agent-teams/repository-mutation': 0.5.2
@@ -1389,9 +1389,9 @@ snapshots:
     transitivePeerDependencies:
       - '@types/node'
 
-  '@agent-teams/feature-module-standard@0.4.5(@agent-teams/engineering-foundation@4.1.0(@types/node@26.6.11))':
+  '@agent-teams/feature-module-standard@0.4.4(@agent-teams/engineering-foundation@4.0.3(@types/node@26.6.11))':
     optionalDependencies:
-      '@agent-teams/engineering-foundation': 4.1.0(@types/node@26.6.11)
+      '@agent-teams/engineering-foundation': 4.0.3(@types/node@26.6.11)
 
   '@agent-teams/repository-mutation@0.5.2': {}
 

@@ -1,10 +1,10 @@
 # Application Primitives: implementation plan
 
-Status: proposed, 2026-11-27. Owner requested a single reusable multi-package
-repository and detailed architecture before implementation. This plan is the
-repository-local execution handoff; it does not authorize production code,
-public release or unrelated migrations. Select the unresolved contracts through
-the owner route before freezing dependent code. Scope of this PR: documentation.
+Status: owner-authorized bounded TEST implementation, 2026-11-28. A1 uses
+one selected private package with real feature source and qualification.
+See the [local decision and independent candidate dispositions](../decisions/0001-behavior-revisions-test-profile.md).
+Production admission, publication and product integration remain separate.
+B/C/D are conditional; no unrelated migrations or speculative packages.
 
 ## 1. Objectives and boundaries
 
