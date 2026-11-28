@@ -184,7 +184,7 @@ function compareInputs(spec: unknown, before: unknown, after: unknown): Outcome 
   if (left === undefined || right === undefined) {
     return { kind: "refused", reason: "invalid-snapshot" };
   }
-  const keys = [...new Set([...left.keys(), ...right.keys()])].sort(
+  const keys = [...new Set([...left.keys(), ...right.keys()])].toSorted(
     (a, b) => a < b ? -1 : a > b ? 1 : 0,
   );
   const changes = keys.map((key) => ({ key, status: status(left.get(key), right.get(key)) }));

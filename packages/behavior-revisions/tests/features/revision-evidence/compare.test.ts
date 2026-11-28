@@ -128,6 +128,8 @@ await test("schema, observation reason, dense arrays and accessor indices are ch
   Object.defineProperty(entries, "0", { get() { throw new Error("must not read index"); } });
   assert.deepEqual(compare(spec, good, { ...good, entries }),
     { kind: "refused", reason: "invalid-snapshot" });
-  assert.deepEqual(compare(spec, good, { ...good, entries: new Array<Snapshot["entries"][number]>(1) }),
+  const sparse = [...good.entries];
+  assert.ok(Reflect.deleteProperty(sparse, "0"));
+  assert.deepEqual(compare(spec, good, { ...good, entries: sparse }),
     { kind: "refused", reason: "invalid-snapshot" });
 });
