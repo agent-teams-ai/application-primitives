@@ -25,6 +25,9 @@ jobs:
           node-version-file: .node-version
       - name: Prepare age-eligible published tool cohort (TEST only)
         run: |
+          # Discard the rejected prior lock in this disposable checkout only.
+          # Exact versions were changed; preserve all active supply-chain policies.
+          rm pnpm-lock.yaml
           pnpm install --lockfile-only --ignore-scripts
           sha256sum pnpm-lock.yaml
           sed 's/^/LOCKFILE|/' pnpm-lock.yaml
