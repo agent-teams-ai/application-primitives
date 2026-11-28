@@ -222,7 +222,7 @@ proposed semantic definitions. Examples are not an independent API authority.
 
 The first useful implementation is P0b + P1 + P2 in one coherent PR, with
 reviewable checkpoints. Do not require a green empty FMS graph before source
-exists. Later packages reuse the admitted root, toolchain and gate instead
+exists. Later packages reuse the bootstrapped root, toolchain and gate instead
 of re-bootstrapping. P3 is not a serial queue: C can precede B if justified;
 D waits for its own trust contract, not for B/C. Investigations can proceed
 in parallel; coordinate shared root and lockfile changes through one
