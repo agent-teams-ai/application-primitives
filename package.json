@@ -26,7 +26,7 @@
     "test": "node --test packages/behavior-revisions/tests/features/revision-evidence/compare.test.ts tools/module-profile.test.ts",
     "test:packed": "node tools/qualify-packed.ts",
     "check": "pnpm toolchain:doctor && pnpm foundation:assert-dev-only && pnpm foundation:assert-registry && pnpm build && pnpm topology:check && pnpm architecture:check && pnpm quality:coverage:scope && pnpm typecheck && pnpm lint:typed && pnpm quality:coverage && pnpm foundation:check && pnpm test && pnpm test:packed",
-    "check:fast": "pnpm build && pnpm typecheck && pnpm test",
+    "check:fast": "pnpm quality:coverage:scope && pnpm build && pnpm typecheck && pnpm test",
     "check:changed": "agent-teams-foundation agent-workflow check-changed --consumer .",
     "check:changed:repository": "pnpm check"
   },
