@@ -1,7 +1,6 @@
 # Proposed package contracts and qualification
 
-Status: A has a selected private TEST contract; B/C/D remain design candidates, not accepted public APIs. Names and examples
-describe the first useful scope; no code or production guarantees exist.
+Status: A has an implemented private TEST contract; B/C/D remain design candidates, not accepted public APIs. No production guarantees exist.
 Review the [decision docket and estimates](../plans/implementation-plan.md)
 before selecting a profile, and use [dependency architecture](dependencies-and-delivery.md).
 Each package has an explicit stop rule. Unrelated profiles remain independent.
@@ -10,8 +9,7 @@ Each package has an explicit stop rule. Unrelated profiles remain independent.
 
 The selected private TEST API uses opaque string keys and flat contract,
 revision and scope coordinates, as recorded in the [local TEST decision](../decisions/0001-behavior-revisions-test-profile.md)
-and [consumer guide](consumer-usage.md). The tuple form below is retained
-only as historical candidate rationale, not a supported input format.
+and [consumer guide](consumer-usage.md). This is the only supported key shape.
 Schema version 1 is explicit on both spec and snapshots; the unknown
 observation reason remains explicit. No production API freeze or browser
 qualification is claimed.
@@ -29,11 +27,10 @@ the same LLM input reproduces output.
 ### First profile (A1)
 
 Use a closed, bounded data-only reference set; no global registry or
-fingerprint in A1. Candidate semantics (to freeze with real fixtures):
+fingerprint in A1. Selected private TEST semantics:
 
-- Each reference key contains an explicit owning authority namespace, kind,
-  and opaque subject ID. A set carries a consumer-owned comparison-contract
-  identity and revision, plus comparison scope. The caller supplies one
+- Each reference key is one nonempty opaque owner-issued string within the
+  consumer-owned comparison contract, revision and scope. The caller supplies one
   trusted comparison spec defining the exact required and optional key
   universe (disjoint lists with no duplicates); both sets must match its
   contract revision and scope. The owner must issue a new revision if
@@ -57,12 +54,11 @@ fingerprint in A1. Candidate semantics (to freeze with real fixtures):
   plain-data operation, a private normalized index and detached output
   suffice; no freeze/deep-clone framework or retained snapshot object.
   No locale-dependent sorting, delimiter collision or normalization alias.
-- Set order is not semantic order. Compare tuple coordinates authority,
-  kind, subject in that order using raw UTF-16 code-unit ordering.
-  A bounded nested Map or sorted tuple comparison is sufficient; never
-  concatenate ambiguous separators. Meaningful ordered tool/prompt
-  sequences are represented by the owner's opaque revision. No general
-  canonicalizer or graph traversal.
+- Set order is not semantic order. Compare exact opaque string keys using
+  raw UTF-16 code-unit ordering. A bounded Map and ordinal sort suffice.
+  Never split keys or derive an identity from ambiguous separators.
+  Meaningful ordered tool/prompt sequences are represented by the owner's
+  opaque revision. No general canonicalizer or graph traversal.
 - Compare only exact keys. Absent/known is added, known/absent is removed,
   known/known is unchanged or changed by exact opaque string equality.
   Absent/absent optional keys need no result. If either side is explicitly
@@ -70,7 +66,7 @@ fingerprint in A1. Candidate semantics (to freeze with real fixtures):
   the comparison incomplete. Known changes and incomplete evidence may
   coexist. Never report overall equality when incomplete. Structural
   equality is not semantic compatibility or current authorization.
-- Initial fixture envelope candidate: at most 128 keys, bounded UTF-8
+- Selected TEST envelope: at most 128 keys, bounded UTF-8
   identifiers (256 bytes per coordinate), bounded revision (512 bytes),
   a 128 KiB aggregate UTF-8 string budget independently for the spec
   and each snapshot (including all identity fields), and at most 128
@@ -86,34 +82,29 @@ fingerprint in A1. Candidate semantics (to freeze with real fixtures):
   objects; untrusted wire decode has its own strict owner adapter.
   No ambient clock, random value, database, I/O or async factory.
 
-Illustrative API shape, not an API freeze:
+Selected private TEST input types (not a production API freeze):
 
 ```ts
-type RevisionKey = Readonly<{
-  authority: string;
-  kind: string;
-  subject: string;
-}>;
-type RevisionObservation =
+type Scope = Readonly<{ contract: string; revision: string; scope: string }>;
+type Observation =
   | Readonly<{ state: "known"; revision: string }>
   | Readonly<{ state: "unknown"; reason: "unobserved" | "unavailable" }>;
-type RevisionEntry = Readonly<{
-  key: RevisionKey;
-  observation: RevisionObservation;
-}>;
-type RevisionSet = Readonly<{
+type Spec = Scope & Readonly<{
   schemaVersion: 1;
-  comparisonContract: Readonly<{ id: string; revision: string }>;
-  scope: string;
-  entries: readonly RevisionEntry[];
+  required: readonly string[];
+  optional: readonly string[];
+}>;
+type Snapshot = Scope & Readonly<{
+  schemaVersion: 1;
+  entries: readonly Readonly<{ key: string; observation: Observation }>[];
 }>;
 ```
 
 Primary operation: compareRevisionSets(spec, before, after) synchronously
 validates the trusted plain spec and both snapshots, uses private bounded
 indexes and returns detached comparison evidence or a typed refusal.
-The spec contains contract id/revision, scope, requiredKeys and
-optionalKeys. Compare both against this same spec. No retained snapshot,
+The spec contains schemaVersion, contract, revision, scope, required and
+optional. Compare both against this same spec. No retained snapshot,
 opaque handle, cache or registry. Keep admission internal; publish it
 only for a separate demonstrated capture use case. A simple bounded
 Map/sort implementation suffices.
@@ -131,10 +122,8 @@ where required. No digest of arbitrary JS objects; a fingerprint is not a grant.
 
 ### Exact comparison oracle
 
-Use the selected owner key representation (D1), not a compatibility
-layer for provisional key shapes. If the tuple is selected, compare
-its coordinates as specified above. Either way the outcome contains
-only the selected key and status; no opaque handle, generated
+Compare the selected opaque string keys exactly as specified above.
+The outcome contains only the key and status; no opaque handle, generated
 identity, current grant or compatibility verdict.
 
 For an optional key the independently specified result is:
@@ -188,9 +177,11 @@ by the implementation.
 | Ambiguous separators, distinct owners, Unicode and limit boundary | No identity alias; exact documented order or refusal |
 | Plain consumer without other primitives/GM installed; actual applicable GM alternate binding fixture | Same useful comparator behavior; bad wiring fails via existing CMS gate, no synthetic GM node for fixed comparator |
 
-**Stop rule:** if owner typed references and simple local equality already
-cover both useful seams, do not manufacture a shared library. Preserve the
-owner contracts and record a no-package outcome.
+**Selection result:** ADR-0001 selected the bounded A1 comparator for two
+independently specified TEST seams; closed membership, explicit unknown
+and ordered evidence are exercised beyond local equality. Product owners
+still decide adoption. Do not expand A or manufacture further packages
+without their own demonstrated shared operation.
 
 ## B. Portable Data — bounded logical transfer envelope
 

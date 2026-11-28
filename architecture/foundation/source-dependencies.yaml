@@ -45,5 +45,5 @@ boundaries:
     allow:
       boundaries: []
       packages: ["@agent-teams/feature-module-standard", "@agent-teams/engineering-foundation", "@get-modular/conformance", yaml]
-      builtins: ["node:assert/strict", "node:crypto", "node:fs/promises", "node:os", "node:path", "node:child_process", "node:util", "node:url"]
+      builtins: ["node:assert/strict", "node:crypto", "node:fs/promises", "node:os", "node:path", "node:child_process", "node:util", "node:url", "node:test"]
       runtimeReferences: []

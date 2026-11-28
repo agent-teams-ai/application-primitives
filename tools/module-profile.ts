@@ -68,14 +68,20 @@ function module(value: unknown) {
   };
 }
 
-export async function readModuleProfile() {
-  const value: unknown = JSON.parse(
-    await readFile("architecture/foundation/feature-modules.json", "utf8"),
-  );
+export function parseModuleProfile(value: unknown) {
   const profile = record(value);
   const standard = record(profile.standard);
   assert.equal(standard.id, STANDARD.id);
   assert.equal(standard.version, STANDARD.version);
   assert.equal(standard.digest, STANDARD.digest);
-  return array(profile.modules).map(module);
+  const modules = array(profile.modules);
+  assert.ok(modules.length > 0, "FMS profile must declare at least one module");
+  return modules.map(module);
+}
+
+export async function readModuleProfile() {
+  const value: unknown = JSON.parse(
+    await readFile("architecture/foundation/feature-modules.json", "utf8"),
+  );
+  return parseModuleProfile(value);
 }

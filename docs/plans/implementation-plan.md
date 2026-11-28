@@ -213,7 +213,7 @@ proposed semantic definitions. Examples are not an independent API authority.
 
 | Phase | Work and output | Exit / dependency |
 | --- | --- | --- |
-| P0a | Investigate A first; choose A or another justified candidate | Reuse / bounded package / defer decision with two independent examples |
+| P0a | Completed: select the bounded A1 TEST contract in ADR-0001 | Two independently specified examples; B/C/D defer dispositions |
 | P0b | Bootstrap with the first actual useful source, following BOOTSTRAP | Actual local FMS/CMS scope, exact tooling, real graph and gates; central admission separately verified |
 | P1 | Implement only the selected bounded feature and API | Independent positive and refusing cases; no optional runtime coupling |
 | P2 | Pack and qualify that package in independent TEST consumers | Exact installed artifact, declared runtime, no source aliases; applicable real CMS seams only |
@@ -227,27 +227,19 @@ of re-bootstrapping. P3 is not a serial queue: C can precede B if justified;
 D waits for its own trust contract, not for B/C. Investigations can proceed
 in parallel; coordinate shared root and lockfile changes through one
 integration owner and revalidate the combined head. Product adoption of A
-never waits for B/C/D. If A is eliminated, do not invent it to fill the
-workspace. An unselected stronger profile is not a gate for other work.
+never waits for B/C/D. A1 is selected for the private TEST slice, not for
+production adoption. An unselected stronger profile is not a gate for other work.
 
 ### First implementation handoff
 
-Once implementation is assigned, the immediate task is A investigation,
-not four packages. Read RunPlan and Runtime binding owners, independently
-write the expected comparison outcomes and compare a simple typed-ref
-solution against the proposed operation. If a shared useful mechanism
-remains, resolve D1, record local adoption and materialize that feature
-with the workspace. Otherwise keep the owner code and record no-package
-or deferred disposition. Do not implement fingerprints, B, C or D under
-the A assignment. Other package investigations require their own scope.
-
-Bound the initial investigation to the D1 existing-owner alternative
-estimate (1–2 engineer-days, including focused review). This is a planning
-budget, not a deadline that justifies a false conclusion. Use the existing
-RunPlan/Runtime documents and two small independent fixtures; no native
-agent, provider calls or whole-product environment is needed to decide
-A's pure comparison contract. If the evidence remains insufficient,
-record the exact missing seam and defer instead of widening the spike.
+ADR-0001 records the completed A1 selection and independent B/C/D
+dispositions. The current implementation qualifies the selected opaque
+string-key comparison against two independently specified TEST owner
+mappings, full workspace checks and installed package bytes. Finish
+review and exact-head verification; central production admission and
+actual product integrations remain distinct. Do not reopen D1 merely
+to choose a different representation. Contract changes require a reviewed
+successor decision. Do not implement fingerprints, B, C or D under A.
 
 ### First investigation: two concrete owner mappings
 
@@ -261,25 +253,15 @@ not observed product data. They need no provider, database or GM wiring.
 | Orchestrator RunPlanVersion | topology-reference, resilience-policy snapshot revision | T1/P1 -> T1/P2 under one run evidence scope | topology unchanged; policy changed; complete |
 | Runtime generation/binding | requested binding revision, observed binding revision | B1/B1 -> B1/explicitly unknown under one session evidence scope | requested unchanged; observed unknown; incomplete |
 
-Use real owner fields when the dependent source is available. Runtime
-generation, public epoch, custody and fences are not interchangeable
-with the binding reference; they must not become an ordering or
-compatibility claim. Fixture scopes and keys are local to each owner;
-do not compare the two fixture families to each other. Compare the
-smallest owner-local typed-ref solution against A1, including missing
-required keys, wrong scope and unknown vs known. If owner checks already
-suffice, record reuse/defer; do not build a package just to reproduce
-these examples. If both need the same nontrivial validation and
-incomplete-evidence semantics, propose only that shared operation.
-
-The tuple key shape in A1 is a candidate, not a requirement to introduce
-three new identity types in each product. If a single owner-issued
-opaque key under the existing scope/spec is sufficient for all selected
-cases, choose that simpler representation in D1 before freezing the
-API; preserve exact identity, closed membership and deterministic
-ordering. Do not support both key representations or write a migration
-for a never-released sketch. Adjust examples and oracles together when
-the decision is selected.
+These independently specified fixtures are now exercised against A1's
+actual package. Use real owner fields when integrating the package.
+Runtime generation, public epoch, custody and fences are not
+interchangeable with the binding reference and must not become ordering
+or compatibility claims. Fixture scopes and opaque string keys are
+owner-local; never compare the two fixture families to each other.
+ADR-0001 selected one opaque string representation; no tuple
+compatibility layer or migration is supported. The owner must preserve
+closed membership, exact identity and deterministic ordering.
 
 ### Minimal implementation acceptance
 

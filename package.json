@@ -23,10 +23,10 @@
     "topology:check": "node tools/project-topology.ts",
     "quality:coverage:scope": "agent-teams-foundation quality check --consumer . --scope-only",
     "quality:coverage": "agent-teams-foundation quality check --consumer .",
-    "test": "node --test packages/behavior-revisions/tests/features/revision-evidence/compare.test.ts",
+    "test": "node --test packages/behavior-revisions/tests/features/revision-evidence/compare.test.ts tools/module-profile.test.ts",
     "test:packed": "node tools/qualify-packed.ts",
     "check": "pnpm toolchain:doctor && pnpm foundation:assert-dev-only && pnpm foundation:assert-registry && pnpm build && pnpm topology:check && pnpm architecture:check && pnpm quality:coverage:scope && pnpm typecheck && pnpm lint:typed && pnpm quality:coverage && pnpm foundation:check && pnpm test && pnpm test:packed",
-    "check:fast": "pnpm check",
+    "check:fast": "pnpm build && pnpm typecheck && pnpm test",
     "check:changed": "agent-teams-foundation agent-workflow check-changed --consumer .",
     "check:changed:repository": "pnpm check"
   },
