@@ -2,18 +2,18 @@
   "name": "@agent-teams/behavior-revisions",
   "version": "0.0.0",
   "private": true,
-  "type": "module",
   "files": [
     "dist",
     "README.md"
   ],
+  "type": "module",
+  "sideEffects": false,
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     }
   },
-  "sideEffects": false,
   "engines": {
     "node": "^26.11.1"
   },

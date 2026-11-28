@@ -1,26 +1,15 @@
 {
   "schemaVersion": 1,
-  "censusRoots": [
-    "packages"
-  ],
-  "packageRoots": [
-    ".",
-    "packages/behavior-revisions"
-  ],
-  "sourceRoots": [
-    "packages/behavior-revisions/src"
-  ],
-  "testRoots": [
-    "packages/behavior-revisions/tests"
-  ],
-  "excludedRoots": [
-    "tools"
-  ],
+  "censusRoots": ["packages"],
+  "packageRoots": [".", "packages/behavior-revisions"],
+  "sourceRoots": ["packages/behavior-revisions/src"],
+  "testRoots": ["packages/behavior-revisions/tests"],
+  "excludedRoots": ["tools"],
   "toolingFiles": [],
   "derivedFrom": [
     {
       "path": "architecture/foundation/feature-modules.json",
-      "sha256": "912e20f2140ddc4efcf57998958e1a82c751fc3d39daa279783dac8ffc29c1d0"
+      "sha256": "2e80c49758ec99e1f43ccd7497877f0f4a2c584b8f11dcfe37280fa31864a2d1"
     },
     {
       "path": "architecture/foundation/quality-source-coverage.yaml",

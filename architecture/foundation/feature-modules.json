@@ -10,16 +10,10 @@
     "digest": "sha256:cfa088ef7396139554fe5e3bcc839271b23299c6b60c569a3a7f1cd7c9f0bc6c"
   },
   "architectureDocument": "docs/architecture/module-adoption.md",
-  "decisionRecords": [
-    "docs/decisions/0001-behavior-revisions-test-profile.md"
-  ],
-  "productionRoots": [
-    "packages"
-  ],
+  "decisionRecords": ["docs/decisions/0001-behavior-revisions-test-profile.md"],
+  "productionRoots": ["packages"],
   "applicationRoots": [],
-  "excludedRoots": [
-    "tools"
-  ],
+  "excludedRoots": ["tools"],
   "extensions": [],
   "deviations": [],
   "topology": {
@@ -31,9 +25,7 @@
       "role": "library",
       "root": "packages/behavior-revisions",
       "sourceRoot": "packages/behavior-revisions/src",
-      "testRoots": [
-        "packages/behavior-revisions/tests"
-      ],
+      "testRoots": ["packages/behavior-revisions/tests"],
       "testFeaturesRoot": "packages/behavior-revisions/tests/features",
       "features": [
         {
@@ -52,9 +44,7 @@
           "packages/behavior-revisions/src/features/revision-evidence/application/use-cases/compare-revision-sets.ts"
         ]
       },
-      "moduleAssembly": [
-        "packages/behavior-revisions/src/index.ts"
-      ],
+      "moduleAssembly": ["packages/behavior-revisions/src/index.ts"],
       "generatedRoots": []
     }
   ],

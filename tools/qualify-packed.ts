@@ -47,7 +47,9 @@ try {
     assertDependencyFreeManifest(manifest);
     for (const field of dependencyFields) {
       assert.throws(
-        () => assertDependencyFreeManifest({ ...manifest, [field]: {} }),
+        () => {
+          assertDependencyFreeManifest({ ...manifest, [field]: {} });
+        },
         { message: `Packed manifest must not declare ${field}` },
       );
     }
