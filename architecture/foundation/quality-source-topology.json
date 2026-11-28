@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "censusRoots": [
+    "packages"
+  ],
+  "packageRoots": [
+    ".",
+    "packages/behavior-revisions"
+  ],
+  "sourceRoots": [
+    "packages/behavior-revisions/src"
+  ],
+  "testRoots": [
+    "packages/behavior-revisions/tests"
+  ],
+  "excludedRoots": [
+    "tools"
+  ],
+  "toolingFiles": [],
+  "derivedFrom": [
+    {
+      "path": "architecture/foundation/feature-modules.json",
+      "sha256": "6ff3efa5e86e7b8308c13c2bb89777b9ad05611b9bcd90a6e53dbc42428e348f"
+    },
+    {
+      "path": "architecture/foundation/quality-source-coverage.yaml",
+      "sha256": "9b0916578c697c2ba7888119e64c8a1d9bc0e684033e3fc951a0a340f0674b5c"
+    }
+  ]
+}

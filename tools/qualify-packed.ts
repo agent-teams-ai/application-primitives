@@ -18,7 +18,7 @@ try {
   for (const fixture of ["run", "runtime"]) {
     const cwd = join(temp, fixture);
     await mkdir(cwd);
-    await copyFile(join(packageRoot, "tests/consumers", fixture + ".ts"), join(cwd, "check.ts"));
+    await copyFile(join(packageRoot, "tests/features/revision-evidence/consumers", fixture + ".ts"), join(cwd, "check.ts"));
     await writeFile(join(cwd, "package.json"), JSON.stringify({ private: true, type: "module",
       packageManager: "pnpm@11.20.0", dependencies: { "@agent-teams/behavior-revisions": "file:" + archive } }));
     await writeFile(join(cwd, ".npmrc"), "ignore-scripts=true\n");

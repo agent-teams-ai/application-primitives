@@ -8,8 +8,6 @@ on-disk checker, Foundation source graph and Get Modular layout checks.
 A fixed stateless operation does not require an Assembly runtime node.
 The package does not import tooling or another candidate.
 
-The initial CI preparation generates and reports the native lockfile
-and digest-bound topology from the exact declared tuple; retain those
-reviewed generated inputs before the frozen required CI route.
+The initial preparation run [46141139516](https://github.com/agent-teams-ai/application-primitives/actions/runs/46141139516) generated the native lockfile and digest-bound topology, installed the frozen graph and passed registry/Stack compilation. The FMS runner rejected two unmapped test files; they now belong to the revision-evidence feature. The generated inputs are retained in source and the next CI verifies their recorded hashes before the frozen install. No completed qualification is claimed.
 The current central admission successor remains separate. Do not
 describe this mapping as production admission or completed qualification.
