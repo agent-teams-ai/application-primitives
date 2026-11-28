@@ -23,10 +23,11 @@ jobs:
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version-file: .node-version
-          cache: pnpm
-      - name: Verify captured initial bootstrap inputs
+      - name: Prepare age-eligible published tool cohort (TEST only)
         run: |
-          printf '%s  %s\n' ded0e50e0de4ca510d1c3af5f5760140abd99e7409dbd0800e169f0716a6556d pnpm-lock.yaml 45867156dccda35f79d761f8ed493813fb1e2fc9e30ba4bdffef5361b307fdc7 architecture/foundation/quality-source-topology.json | sha256sum --check --strict
+          pnpm install --lockfile-only --ignore-scripts
+          sha256sum pnpm-lock.yaml
+          sed 's/^/LOCKFILE|/' pnpm-lock.yaml
       - name: Install exact frozen dependencies
         run: pnpm install --frozen-lockfile --ignore-scripts
       - name: Execute actual workspace checks

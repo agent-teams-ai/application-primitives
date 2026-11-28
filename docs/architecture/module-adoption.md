@@ -11,3 +11,5 @@ The package does not import tooling or another candidate.
 The initial preparation run [46141139516](https://github.com/agent-teams-ai/application-primitives/actions/runs/46141139516) generated the native lockfile and digest-bound topology, installed the frozen graph and passed registry/Stack compilation. The FMS runner rejected two unmapped test files; they now belong to the revision-evidence feature. The generated inputs are retained in source and the next CI verifies their recorded hashes before the frozen install. No completed qualification is claimed.
 The current central admission successor remains separate. Do not
 describe this mapping as production admission or completed qualification.
+
+Frozen run [46141235935](https://github.com/agent-teams-ai/application-primitives/actions/runs/46141235935) verified both generated file digests, but pnpm refused two releases inside its default 24-hour supply-chain window. Select the preceding published train (Foundation 4.0.3/FMS 0.4.4/Stack 0.4.0, November 27 08:02 UTC); retain the age policy unchanged. This preparation regenerates the lock once, then the next reviewed commit restores the frozen-only workflow.

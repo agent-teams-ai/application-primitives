@@ -19,9 +19,9 @@ selectable implementation, resource or Host in this package, so no
 runtime GM graph. Use the published FMS and GM layout conformance gates
 on actual source. Runtime dependencies are empty.
 
-Candidate tool tuple: Foundation 4.1.0, FMS 0.4.5, Stack 0.4.0,
+Candidate tool tuple: Foundation 4.0.3, FMS 0.4.4, Stack 0.4.0,
 GM conformance 0.5.2, pnpm 11.20.0, Node 26.11.1. The Foundation
-releases are published; actual installed tuple and strict checks must
+releases are published in one November 27 morning train. The newer 4.1.0/0.4.5 pair installed during preparation but failed the actual frozen install's default minimumReleaseAge policy. Select the newest observed age-eligible compatible pair instead; no policy exclusion or reduction is used. The actual installed tuple and strict checks must
 qualify together. This is not the accepted central production caller.
 Central #447 must follow its own protected route. No source or CI
 policy bypass. B/C/D remain conditional independent decisions.

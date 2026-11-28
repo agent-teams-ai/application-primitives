@@ -31,8 +31,8 @@
     "check:changed:repository": "pnpm check"
   },
   "devDependencies": {
-    "@agent-teams/engineering-foundation": "4.1.0",
-    "@agent-teams/feature-module-standard": "0.4.5",
+    "@agent-teams/engineering-foundation": "4.0.3",
+    "@agent-teams/feature-module-standard": "0.4.4",
     "stack-toolchain": "0.4.0",
     "@get-modular/conformance": "catalog:",
     "@types/node": "catalog:",
