@@ -21,3 +21,22 @@ Run [46141583372](https://github.com/agent-teams-ai/application-primitives/actio
 Run [46141862419](https://github.com/agent-teams-ai/application-primitives/actions/runs/46141862419) passed actual FMS/CMS, full source coverage, Stack compile/typecheck/lint, suppression and dependency declarations. Foundation correctly rejected repository tools classified as runtime and test self-package imports that cannot prove a source boundary. Classify tests/tools as actual development boundaries (runtime still cannot import them). The fixture source uses the declared package source entrypoint; the isolated pack runner substitutes exactly its one import with the installed public package name, checks declarations and runs the same independent oracle. No workspace aliases, skipped checks or production dependency on tooling.
 
 Run [46141979080](https://github.com/agent-teams-ai/application-primitives/actions/runs/46141979080) passed the complete local workspace TEST gate on `6bac3544`, including Foundation, actual FMS/CMS, build, strict typecheck, typed lint, contract tests and both isolated packed consumers. Independent review findings are addressed on the successor head, which requires its own verification. This does not establish central production admission.
+
+## Bootstrap caller after Central #447
+
+Central [#447](https://github.com/agent-teams-ai/.github/pull/447) merged at
+`57e3f5b91a9a0699b50d3553009b13112e0b1823`. The canonical inputless
+repository-admission caller now selects that reviewed immutable implementation.
+Its reusable workflow reads its own defining revision and treats consumer
+configuration as inert data. The README links the actual adopted FMS profile.
+Package source, manifests, lockfile, tooling pins and complete native gate stay
+as qualified by [run 46150827898](https://github.com/agent-teams-ai/application-primitives/actions/runs/46150827898).
+
+The local configuration check and the current hosted run are recorded in
+[PR #1](https://github.com/agent-teams-ai/application-primitives/pull/1).
+The caller's successful configuration result is `configured_not_qualified`;
+it does not confer Docs production enrollment or public package release.
+GitHub returned a plan-tier restriction when reading rulesets for this private
+repository on 2026-11-29. Hosted workflow success does not establish required
+merge enforcement where the account plan does not support it. No visibility,
+account plan, source policy or protection setting is changed by this bootstrap.

@@ -58,11 +58,14 @@ The central [Stack catalog PR #474](https://github.com/agent-teams-ai/.github/pu
 is now merged. Use the central maintained
 reference and the reviewed current selection route, not floating "latest".
 The [admission successor #447](https://github.com/agent-teams-ai/.github/pull/447)
-is also open: the older recognizer does not accept current v5 topology and
-Stack compiler ownership. Do not add obsolete fields, duplicate compiler
-authority or downgrade to force admission. Finish independent planning and
-TEST qualification with explicit evidence; production onboarding requires
-the actual admitted compatible route. Recheck these PRs before execution.
+merged at `57e3f5b91a9a0699b50d3553009b13112e0b1823`. The
+[inputless repository caller](.github/workflows/repository-admission.yml)
+selects that immutable implementation, which recognizes the adopted
+Foundation 4.0.3 / FMS 0.4.4 / Stack 0.4.0 graph. It preserves v5 topology
+and Stack compiler ownership without obsolete fields or a toolchain downgrade.
+Configuration recognition, exact-head native TEST qualification, hosted
+execution and required-check enforcement remain separate observations.
+Production Docs enrollment and publication are outside this private TEST slice.
 
 ## P0: materialize only the first useful package
 

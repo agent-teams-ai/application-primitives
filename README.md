@@ -16,6 +16,7 @@ runtime, a common business domain or mandatory dependencies for every product.
 - [Consumer usage and authoring guide](docs/architecture/consumer-usage.md)
 - [Repository bootstrap](BOOTSTRAP.md)
 - [Local module mapping](docs/architecture/module-adoption.md)
+- [Adopted FMS v1.1 profile](architecture/foundation/feature-modules.json)
 - [Plan self-review and corrections](docs/reviews/plan-review-2026-11-27.md)
 - [Agent instructions](AGENTS.md)
 
