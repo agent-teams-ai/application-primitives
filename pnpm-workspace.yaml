@@ -1,0 +1,8 @@
+packages:
+  - packages/*
+catalogMode: strict
+catalog:
+  "@types/node": 26.6.11
+  "@get-modular/conformance": 0.5.2
+  eslint: 10.3.0
+  yaml: 2.9.0

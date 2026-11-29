@@ -1,0 +1,9 @@
+schemaVersion: 1
+governedRoots:
+  - packages/behavior-revisions/src
+  - packages/behavior-revisions/tests
+  - tools
+nonWaivableRulePrefixes:
+  - architecture.
+  - quality.
+waivers: []
